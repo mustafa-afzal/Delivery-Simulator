@@ -9,7 +9,7 @@ from dispatchlab import (
 def test_hand_calculated_delivery_timeline() -> None:
     driver = Driver(1, Position(0, 0))
     order = Order(10, 1, Position(3, 4), Position(6, 8))
-    simulation = DeliverySimulation(driver, [order], EuclideanTravelTime(60))
+    simulation = DeliverySimulation([driver], [order], EuclideanTravelTime(60))
 
     simulation.run_until(15)
 
@@ -29,7 +29,7 @@ def test_arrival_and_dropoff_at_dispatch_time_are_processed_first() -> None:
     driver = Driver(1, Position(0, 0))
     first = Order(10, 1, Position(3, 4), Position(4, 4))
     second = Order(11, 9, Position(4, 4), Position(5, 4))
-    simulation = DeliverySimulation(driver, [first, second], EuclideanTravelTime(60))
+    simulation = DeliverySimulation([driver], [first, second], EuclideanTravelTime(60))
 
     simulation.run_until(9)
 
@@ -43,7 +43,7 @@ def test_arrival_and_dropoff_at_dispatch_time_are_processed_first() -> None:
 def test_horizon_leaves_later_events_unfinished() -> None:
     driver = Driver(1, Position(0, 0))
     order = Order(10, 1, Position(3, 4), Position(6, 8))
-    simulation = DeliverySimulation(driver, [order], EuclideanTravelTime(60))
+    simulation = DeliverySimulation([driver], [order], EuclideanTravelTime(60))
 
     simulation.run_until(10)
 
