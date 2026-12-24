@@ -28,6 +28,16 @@ def test_empty_run_keeps_clock_at_zero() -> None:
     assert simulation.time == 0
 
 
+def test_priority_breaks_same_time_ties_before_insertion_order() -> None:
+    simulation = Simulation()
+    seen = []
+    simulation.schedule(3, "dispatch", priority=1)
+    simulation.schedule(3, "arrival")
+    simulation.schedule(3, "dropoff")
+    simulation.run(lambda sim, event: seen.append(event.kind))
+    assert seen == ["arrival", "dropoff", "dispatch"]
+
+
 def test_handler_can_schedule_future_event_and_clock_never_moves_backward() -> None:
     simulation = Simulation()
     seen = []

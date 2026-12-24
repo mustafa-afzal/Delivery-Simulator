@@ -8,6 +8,9 @@
 - Technical decisions and why: 
     - Store each event's time, sequence, kind and payload; because the engine needs to know when something happened, what happened, and what data it needs.
     - Order priority queue by time, sequence
+    - Architecture: Frontend (React and TypeScript), Backend(FastAPI),
+        Simulation Engine (separate so we can run simulations without 
+        running an application in terminal)
  
 - What I still don't understand: 
     - Still need to better understand the algos we are implementing and project logistics

@@ -8,6 +8,6 @@ Event times are simulated minutes starting at zero. The engine jumps to the next
 
 Create a Python 3.11+ virtual environment, activate it, and install the package with its `dev` optional dependencies. Run the tests with `python -m pytest`.
 
-The current event queue does not give arrival events special priority over dispatch events. That rule will be added when dispatch behavior is implemented.
+For events at the same simulated time, lower event priority runs first; within a priority, scheduling order breaks ties. Delivery events have priority 0 and dispatch ticks have priority 1, so arrivals and drop-offs can affect that tick.
 
-Driver and order models now support assignment, pickup, and delivery transitions. These transitions are currently called directly; timed delivery events and travel calculations are the next slice.
+Driver and order models support assignment, pickup, and delivery transitions. `DeliverySimulation` now runs one driver and a hand-authored order stream through a finite horizon. It dispatches every three simulated minutes, starting at minute zero. Coordinates are miles and the default Euclidean travel model uses a configurable effective speed of 15 mph. Multi-driver policies and generated arrivals follow in later slices.
