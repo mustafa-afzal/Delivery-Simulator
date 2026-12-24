@@ -7,6 +7,7 @@ name = "dispatchlab"
 version = "0.1.0"
 description = "Deterministic delivery dispatch simulation"
 requires-python = ">=3.11"
+dependencies = ["scipy>=1.11,<2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]

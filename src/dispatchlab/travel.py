@@ -7,6 +7,7 @@ from .models import Position
 
 
 class TravelTime(Protocol):
+    def miles(self, start: Position, end: Position) -> float: ...
     def minutes(self, start: Position, end: Position) -> float: ...
 
 
@@ -16,6 +17,8 @@ class EuclideanTravelTime:
             raise ValueError("speed_mph must be finite and positive")
         self.speed_mph = speed_mph
 
+    def miles(self, start: Position, end: Position) -> float:
+        return math.hypot(end.x - start.x, end.y - start.y)
+
     def minutes(self, start: Position, end: Position) -> float:
-        miles = math.hypot(end.x - start.x, end.y - start.y)
-        return miles / self.speed_mph * 60
+        return self.miles(start, end) / self.speed_mph * 60
