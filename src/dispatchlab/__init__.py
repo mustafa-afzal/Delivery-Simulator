@@ -8,6 +8,11 @@ from .policies import (
     OptimalMatching, OrderCandidate,
 )
 from .travel import EuclideanTravelTime, TravelTime
+from .scenarios import (
+    DEMAND_RATES_PER_HOUR, DriverInput, OrderInput, ScenarioInput,
+    ScenarioSettings, generate_scenario,
+)
+from .metrics import SimulationMetrics, calculate_metrics
 
 __all__ = [
     "DeliverySimulation", "Driver", "DriverStatus", "EuclideanTravelTime",
@@ -15,4 +20,7 @@ __all__ = [
     "TravelTime", "DispatchPolicy", "DriverCandidate", "OrderCandidate",
     "OldestOrderGreedy", "CheapestPairGreedy", "OptimalMatching",
     "assign", "deliver", "pickup",
+    "DEMAND_RATES_PER_HOUR", "DriverInput", "OrderInput", "ScenarioInput",
+    "ScenarioSettings", "generate_scenario",
+    "SimulationMetrics", "calculate_metrics",
 ]

@@ -74,7 +74,7 @@ def test_engine_gives_optimal_only_oldest_eligible_orders() -> None:
     simulation = DeliverySimulation(drivers, orders, EuclideanTravelTime(60),
                                     policy=OptimalMatching())
 
-    simulation.run_until(3)
+    simulation.run_until(3.1)
 
     assert {order_id for _, _, order_id in simulation.assignment_history} == {10, 11}
     assert orders[2].status is OrderStatus.PENDING

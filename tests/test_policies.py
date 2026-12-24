@@ -15,7 +15,7 @@ def test_greedy_serves_oldest_orders_with_nearest_remaining_driver() -> None:
     ]
     simulation = DeliverySimulation(drivers, orders, EuclideanTravelTime(60))
 
-    simulation.run_until(3)
+    simulation.run_until(3.1)
 
     assert simulation.assignment_history == [(3, 2, 10), (3, 1, 11)]
     assert orders[2].status is OrderStatus.PENDING
@@ -55,7 +55,7 @@ def test_engine_rejects_double_assignment_from_policy() -> None:
         policy=InvalidPolicy(),
     )
     with pytest.raises(ValueError, match="invalid assignments"):
-        simulation.run_until(3)
+        simulation.run_until(3.1)
     assert all(order.status is OrderStatus.PENDING for order in simulation.incoming_orders)
 
 
@@ -93,6 +93,6 @@ def test_both_greedy_policies_leave_newer_order_pending() -> None:
             Order(12, 3, Position(10, 0), Position(10, 1)),
         ]
         simulation = DeliverySimulation(drivers, orders, EuclideanTravelTime(60), policy=policy)
-        simulation.run_until(3)
+        simulation.run_until(3.1)
         assert {order_id for _, _, order_id in simulation.assignment_history} == {10, 11}
         assert orders[2].status is OrderStatus.PENDING
