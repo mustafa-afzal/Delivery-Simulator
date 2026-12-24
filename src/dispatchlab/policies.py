@@ -50,3 +50,31 @@ class OldestOrderGreedy:
             result.append((driver.id, order.id))
             del remaining[driver.id]
         return result
+
+
+class CheapestPairGreedy:
+    """Repeatedly choose the cheapest remaining driver/order pair."""
+
+    def assignments(
+        self,
+        drivers: Sequence[DriverCandidate],
+        orders: Sequence[OrderCandidate],
+        travel: TravelTime,
+    ) -> list[tuple[int, int]]:
+        ranked_pairs = sorted(
+            (travel.minutes(driver.position, order.pickup), driver.id, order.id)
+            for driver in drivers
+            for order in orders
+        )
+        used_drivers: set[int] = set()
+        used_orders: set[int] = set()
+        result = []
+        for _, driver_id, order_id in ranked_pairs:
+            if driver_id in used_drivers or order_id in used_orders:
+                continue
+            result.append((driver_id, order_id))
+            used_drivers.add(driver_id)
+            used_orders.add(order_id)
+            if len(result) == min(len(drivers), len(orders)):
+                break
+        return result
