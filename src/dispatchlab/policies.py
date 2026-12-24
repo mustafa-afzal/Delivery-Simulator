@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
+from scipy.optimize import linear_sum_assignment
+
 from .models import Position
 from .travel import TravelTime
 
@@ -78,3 +80,25 @@ class CheapestPairGreedy:
             if len(result) == min(len(drivers), len(orders)):
                 break
         return result
+
+
+class OptimalMatching:
+    """Minimize total pickup time for the current dispatch candidates."""
+
+    def assignments(
+        self,
+        drivers: Sequence[DriverCandidate],
+        orders: Sequence[OrderCandidate],
+        travel: TravelTime,
+    ) -> list[tuple[int, int]]:
+        if not drivers or not orders:
+            return []
+        costs = [
+            [travel.minutes(driver.position, order.pickup) for order in orders]
+            for driver in drivers
+        ]
+        driver_rows, order_columns = linear_sum_assignment(costs)
+        return [
+            (drivers[row].id, orders[column].id)
+            for row, column in zip(driver_rows, order_columns)
+        ]
