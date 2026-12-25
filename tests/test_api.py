@@ -1,7 +1,11 @@
 from fastapi.testclient import TestClient
 
-from dispatchlab.api import app
-from dispatchlab import (
+from delivery_simulator.api import app, LIVE_DEMAND_RATES_PER_HOUR
+from delivery_simulator.benchmark import POLICIES
+from delivery_simulator.metrics import calculate_metrics
+from delivery_simulator.travel import GridRoadTravelTime
+from dataclasses import asdict
+from delivery_simulator import (
     DeliverySimulation, Driver, EuclideanTravelTime, Order, Position,
     ScenarioSettings, generate_scenario,
 )
@@ -84,9 +88,9 @@ def test_live_run_streams_road_aligned_legs() -> None:
                 break
 
     assert first["data"]["travel_model"] == "road_grid"
-    assert first["data"]["arrival_rate_per_hour"] == 6
+    assert first["data"]["arrival_rate_per_hour"] == 7
     expected = generate_scenario(
-        ScenarioSettings(6, fleet_size=5, duration_minutes=60, location_mode="road_grid"),
+        ScenarioSettings(7, fleet_size=5, duration_minutes=60, location_mode="road_grid"),
         seed=42,
     )
     assert arrivals == len(expected.orders)
@@ -100,3 +104,43 @@ def test_live_run_streams_road_aligned_legs() -> None:
         assert points[-1] == data["to"]
         assert all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
                    for a, b in zip(points, points[1:]))
+
+
+def test_live_comparison_replays_identical_road_inputs_for_each_policy() -> None:
+    client = TestClient(app)
+    request = {"scenario": "high", "seed": 1, "fleet_size": 3,
+               "duration_minutes": 60, "playback_speed": 100_000,
+               "policy": "cheapest_pair_greedy"}
+    response = client.post("/api/runs", json=request)
+    assert response.status_code == 200
+    payload = response.json()
+    inputs = generate_scenario(ScenarioSettings(
+        LIVE_DEMAND_RATES_PER_HOUR["high"], fleet_size=3,
+        duration_minutes=60, location_mode="road_grid"), seed=1)
+    assert payload["generated_orders"] == len(inputs.orders)
+    assert set(payload["comparison"]) == set(POLICIES)
+
+    for name, policy_type in POLICIES.items():
+        drivers, orders = inputs.fresh_state()
+        simulation = DeliverySimulation(
+            drivers, orders, GridRoadTravelTime(), 3.0, policy_type())
+        simulation.run_until(60)
+        expected = asdict(calculate_metrics(simulation))
+        for metric in ("completed_orders", "unfinished_orders",
+                       "mean_order_to_pickup_minutes", "empty_travel_miles"):
+            assert payload["comparison"][name][metric] == expected[metric]
+
+    with client.websocket_connect(f"/api/runs/{payload['run_id']}/stream") as websocket:
+        while True:
+            message = websocket.receive_json()
+            if message["type"] == "run_finished":
+                break
+    assert message["data"]["metrics"] == payload["comparison"][request["policy"]]
+
+
+def test_default_live_demand_exposes_a_policy_difference_for_seed_one() -> None:
+    response = TestClient(app).post("/api/runs", json={"scenario": "medium", "seed": 1})
+    assert response.status_code == 200
+    comparison = response.json()["comparison"]
+    assert (comparison["oldest_order_greedy"]["mean_order_to_pickup_minutes"]
+            != comparison["optimal_matching"]["mean_order_to_pickup_minutes"])

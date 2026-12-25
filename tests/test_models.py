@@ -1,6 +1,6 @@
 import pytest
 
-from dispatchlab import (
+from delivery_simulator import (
     Driver, DriverStatus, Order, OrderStatus, Position, assign, deliver, pickup,
 )
 

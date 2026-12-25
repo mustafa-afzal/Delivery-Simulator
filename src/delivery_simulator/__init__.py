@@ -1,4 +1,4 @@
-"""Core components for the DispatchLab simulator."""
+"""Core components for the Food Delivery Simulator simulator."""
 
 from .events import Event, EventQueue, Simulation
 from .delivery import DeliverySimulation

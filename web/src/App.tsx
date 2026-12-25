@@ -8,6 +8,7 @@ import type { DriverView, FinalMetrics, OrderView, Point, StreamMessage } from '
 type Policy = 'oldest_order_greedy' | 'cheapest_pair_greedy' | 'optimal_matching'
 type Scenario = 'low' | 'medium' | 'high'
 type Connection = 'idle' | 'preparing' | 'live' | 'finished' | 'error'
+type Panel = 'configure' | 'fleet' | null
 
 const policyLabels: Record<Policy, string> = {
   oldest_order_greedy: 'Oldest order greedy',
@@ -29,21 +30,10 @@ function decimal(value: number | null | undefined, unit = ''): string {
   return value == null ? '—' : `${value.toFixed(1)}${unit}`
 }
 
-function eventDescription(message: StreamMessage): string | null {
-  const data = message.data
-  switch (message.type) {
-    case 'order_arrived': return `Order #${data.order_id} entered the queue`
-    case 'driver_assigned': return `Driver #${data.driver_id} assigned to order #${data.order_id}`
-    case 'order_picked_up': return `Order #${data.order_id} picked up`
-    case 'order_delivered': return `Order #${data.order_id} delivered`
-    default: return null
-  }
-}
-
 export default function App() {
   const [scenario, setScenario] = useState<Scenario>('medium')
   const [policy, setPolicy] = useState<Policy>('optimal_matching')
-  const [seed, setSeed] = useState(42)
+  const [seed, setSeed] = useState(1)
   const [fleetSize, setFleetSize] = useState(5)
   const [speed, setSpeed] = useState(240)
   const [connection, setConnection] = useState<Connection>('idle')
@@ -54,10 +44,14 @@ export default function App() {
   const [autoDriverId, setAutoDriverId] = useState<number | null>(null)
   const [viewMode, setViewMode] = useState<'overview' | 'follow'>('overview')
   const [metrics, setMetrics] = useState<FinalMetrics | null>(null)
-  const [feed, setFeed] = useState<{ time: number; text: string }[]>([])
+  const [panel, setPanel] = useState<Panel>(null)
+  const [driverMenuOpen, setDriverMenuOpen] = useState(false)
+  const [comparison, setComparison] = useState<Record<Policy, FinalMetrics> | null>(null)
   const [milestones, setMilestones] = useState<(FollowMilestone & { id: number })[]>([])
   const [displayMinute, setDisplayMinute] = useState(0)
   const socketRef = useRef<WebSocket | null>(null)
+  const dialogRef = useRef<HTMLDialogElement | null>(null)
+  const driverMenuRef = useRef<HTMLDivElement | null>(null)
   const clockRef = useRef({ base: 0, receivedAt: performance.now(), speed: 240, running: false })
   const milestoneTimers = useRef(new Set<number>())
   const milestoneSequence = useRef(0)
@@ -89,6 +83,29 @@ export default function App() {
     setAutoDriverId((current) => nextAutoDriver(drivers, current))
   }, [drivers])
 
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (panel && !dialog.open) dialog.showModal()
+    if (!panel && dialog.open) dialog.close()
+  }, [panel])
+
+  useEffect(() => {
+    if (!driverMenuOpen) return
+    const closeOutside = (event: PointerEvent) => {
+      if (!driverMenuRef.current?.contains(event.target as Node)) setDriverMenuOpen(false)
+    }
+    const closeEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setDriverMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('keydown', closeEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('keydown', closeEscape)
+    }
+  }, [driverMenuOpen])
+
   const counts = useMemo(() => ({
     pending: orders.filter((order) => order.status === 'pending').length,
     active: orders.filter((order) => order.status === 'assigned' || order.status === 'picked_up').length,
@@ -118,9 +135,10 @@ export default function App() {
     setOrders([])
     setSelectedDriver(null)
     setAutoDriverId(null)
+    setDriverMenuOpen(false)
     if (!preserveView) setViewMode('overview')
-    setFeed([])
     setMetrics(null)
+    setComparison(null)
     setDisplayMinute(0)
     setError('')
     setConnection('idle')
@@ -137,7 +155,10 @@ export default function App() {
           duration_minutes: 480, playback_speed: speed }),
       })
       if (!response.ok) throw new Error(`Unable to create run (${response.status})`)
-      const run = await response.json() as { run_id: string }
+      const run = await response.json() as {
+        run_id: string; comparison: Record<Policy, FinalMetrics>
+      }
+      setPanel(null)
       const url = new URL(`/api/runs/${run.run_id}/stream`, apiBase)
       url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
       const socket = new WebSocket(url)
@@ -192,12 +213,10 @@ export default function App() {
                 orderId: undefined, leg: undefined } : item))
         } else if (message.type === 'run_finished') {
           setMetrics(data.metrics as FinalMetrics)
+          setComparison(run.comparison)
           setConnection('finished')
+          setPanel('fleet')
         }
-        const description = eventDescription(message)
-        if (description) setFeed((current) => [
-          { time: message.sim_time_minutes, text: description }, ...current,
-        ].slice(0, 7))
       }
       socket.onerror = () => {
         if (socketRef.current === socket) {
@@ -216,133 +235,153 @@ export default function App() {
 
   const selected = drivers.find((driver) => driver.id === activeDriverId)
   const progress = Math.min(100, displayMinute / 480 * 100)
+  const comparisonRows = comparison
+    ? (Object.entries(policyLabels) as [Policy, string][])
+    : []
+  const maxCompleted = Math.max(1, ...comparisonRows.map(([name]) => comparison![name].completed_orders))
+  const maxPickupWait = Math.max(1, ...comparisonRows.map(([name]) =>
+    comparison![name].mean_order_to_pickup_minutes ?? 0))
 
   return <div className="app-shell">
-    <header className="topbar">
-      <div className="brand"><span className="brand-mark">D</span><div>
-        <strong>DispatchLab</strong><small>LIVE CITY SIMULATION</small>
-      </div></div>
-      <div className="topbar-right"><span className={`status-dot ${connection}`} />
-        <span>{connection === 'live' ? 'SIMULATION LIVE' : connection.toUpperCase()}</span>
-        <span className="topbar-divider" /><span className="clock">{timeLabel(displayMinute)}</span>
-      </div>
-    </header>
+    <main className="simulator" aria-label="Live city simulator">
+      <CityScene drivers={drivers} orders={orders} nowMinutes={nowMinutes}
+        selectedDriver={activeDriverId} onSelectDriver={setSelectedDriver}
+        viewMode={viewMode} />
 
-    <main className="dashboard">
-      <section className="scene-panel">
-        <div className="scene-heading"><div><div className="eyebrow">SYNTHETIC CITY · 10 × 10 MI</div>
-          <h1>Dispatch in motion<span>.</span></h1>
-          <p>Watch each assignment reshape the city in real time.</p></div>
-          <div className="view-controls">
-            <label htmlFor="scene-driver-select">Driver to follow</label>
-            <select id="scene-driver-select" value={selectedDriver ?? 'auto'}
-              onChange={(event) => setSelectedDriver(event.target.value === 'auto'
-                ? null : Number(event.target.value))}>
-              <option value="auto">Auto · moving driver</option>
-              {drivers.map((driver) => <option key={driver.id} value={driver.id}>
-                Driver #{driver.id} · {driver.status.replaceAll('_', ' ')}
-              </option>)}
-            </select>
-            <div className="view-switch" role="group" aria-label="Camera view">
-              <button type="button" className={viewMode === 'overview' ? 'active' : ''}
-                aria-pressed={viewMode === 'overview'} onClick={() => setViewMode('overview')}>
-                ◈ City overview
-              </button>
-              <button type="button" className={viewMode === 'follow' ? 'active' : ''}
-                aria-pressed={viewMode === 'follow'}
-                onClick={() => setViewMode('follow')}>
-                ◉ Follow driver
-              </button>
-            </div>
-          </div>
+      <header className="hud-header">
+        <div className="brand"><div>
+          <strong>Food Delivery Simulator</strong><small>LIVE CITY SIMULATION</small>
+        </div></div>
+        <div className="hud-actions">
+          <span className={`status-dot ${connection}`} />
+          <span className="hud-clock">{timeLabel(displayMinute)}</span>
+          <button type="button" className="hud-button primary-hud-button"
+            onClick={() => setPanel('configure')}>Configure run</button>
+          <button type="button" className="hud-button" onClick={() => setPanel('fleet')}>
+            Fleet snapshot</button>
         </div>
-        <div className="scene-frame">
-          <CityScene drivers={drivers} orders={orders} nowMinutes={nowMinutes}
-            selectedDriver={activeDriverId} onSelectDriver={setSelectedDriver}
-            viewMode={viewMode} />
-          <div className="scene-overlay scene-overlay-top"><span className="live-indicator" />
-            {connection === 'live' ? 'PLAYING' : connection === 'finished'
-              ? 'RUN COMPLETE' : 'READY TO SIMULATE'}</div>
-          {viewMode === 'follow' && milestones.length > 0 ? <div className="milestone-stack"
-            role="status" aria-live="polite">
-            {milestones.map((item) => <div className="milestone-toast" key={item.id}>
-              <span className="milestone-plus">+1</span>
-              <span><strong>{item.kind === 'pickup' ? 'ORDER PICKED UP' : 'ORDER DELIVERED'}</strong>
-                <small>Driver #{item.driverId} · Order #{item.orderId}</small></span>
-            </div>)}
-          </div> : null}
-          <div className="scene-overlay scene-overlay-bottom">
-            <span><i className="legend-dot available" /> Available</span>
-            <span><i className="legend-dot pickup" /> To pickup</span>
-            <span><i className="legend-dot delivery" /> Delivering</span>
-            <span><i className="legend-dot order" /> Order pickup</span>
-            <span><i className="legend-dot dropoff" /> Drop-off</span>
-          </div>
-          {drivers.length === 0 ? <div className="scene-empty">
-            <span className="scene-empty-icon">↗</span>
-            <strong>Your city is ready.</strong>
-            <span>Choose a scenario and launch the simulation.</span>
-          </div> : null}
-        </div>
-        <div className="timeline-bar"><span>00:00</span><div className="progress-track">
-          <div className="progress-fill" style={{ width: `${progress}%` }} />
-        </div><span>08:00</span></div>
-      </section>
+      </header>
 
-      <aside className="sidebar">
-        <section className="side-card setup-card"><div className="card-title-row">
-          <div><div className="eyebrow">01 / CONTROL CENTER</div><h2>Configure run</h2></div>
-          <span className="card-icon">⚙</span>
-        </div>
-          <label>Demand scenario<select value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}
-            disabled={connection === 'live' || connection === 'preparing'}>
-            <option value="low">Low · 2 orders/hr</option>
-            <option value="medium">Medium · 3 orders/hr</option>
-            <option value="high">High · 6 orders/hr</option>
-          </select></label>
-          <label>Dispatch algorithm<select value={policy} onChange={(event) => setPolicy(event.target.value as Policy)}
-            disabled={connection === 'live' || connection === 'preparing'}>
-            {Object.entries(policyLabels).map(([value, label]) =>
-              <option key={value} value={value}>{label}</option>)}</select></label>
-          <div className="field-row"><label>Seed<input type="number" value={seed}
-            onChange={(event) => setSeed(Number(event.target.value))}
-            disabled={connection === 'live' || connection === 'preparing'} /></label>
-            <label>Fleet size<input type="number" min="1" max="100" value={fleetSize}
-              onChange={(event) => setFleetSize(Number(event.target.value))}
-              disabled={connection === 'live' || connection === 'preparing'} /></label></div>
-          <label>Playback speed<select value={speed} onChange={(event) => setSpeed(Number(event.target.value))}
-            disabled={connection === 'live' || connection === 'preparing'}>
-            <option value={120}>120× · 4 minutes</option>
-            <option value={240}>240× · 2 minutes</option>
-            <option value={480}>480× · 1 minute</option>
-          </select></label>
-          <button className="primary-button" onClick={startRun}
-            disabled={connection === 'live' || connection === 'preparing'}>
-            {connection === 'preparing' ? 'Preparing run…' : '▶  Start simulation'}
+      <div className="hud-view-controls">
+        <div className="view-switch" role="group" aria-label="Camera view">
+          <button type="button" className={viewMode === 'overview' ? 'active' : ''}
+            aria-pressed={viewMode === 'overview'} onClick={() => setViewMode('overview')}>
+            ◈ City overview
           </button>
-          {(connection === 'finished' || connection === 'error') ?
-            <button className="text-button" onClick={() => reset()}>Reset view</button> : null}
-          {error ? <p className="error-message">{error}</p> : null}
-        </section>
-
-        <section className="side-card stats-card"><div className="card-title-row">
-          <div><div className="eyebrow">02 / LIVE TELEMETRY</div><h2>Fleet snapshot</h2></div>
-          <span className="card-icon">▥</span>
+          <button type="button" className={viewMode === 'follow' ? 'active' : ''}
+            aria-pressed={viewMode === 'follow'} onClick={() => setViewMode('follow')}>
+            ◉ Follow driver
+          </button>
         </div>
-          <div className="stats-grid">
-            <div className="stat"><span>DELIVERED</span><strong>{counts.delivered}</strong></div>
-            <div className="stat"><span>PENDING</span><strong>{counts.pending}</strong></div>
-            <div className="stat"><span>IN PROGRESS</span><strong>{counts.active}</strong></div>
-            <div className="stat"><span>AVAILABLE</span><strong>{counts.available}</strong></div>
-          </div>
-          <div className="selected-driver"><span>SELECTED DRIVER</span>
-            {selected ? <strong>{selectedDriver === null ? 'Auto · ' : ''}Driver #{selected.id} is {selected.status.replaceAll('_', ' ')}</strong>
-              : <strong>Auto will follow a moving driver when the run starts</strong>}
-          </div>
-        </section>
+        {viewMode === 'follow' ? <div className="driver-picker" ref={driverMenuRef}>
+          <button type="button" className="driver-picker-trigger" aria-expanded={driverMenuOpen}
+            aria-controls="driver-picker-menu" onClick={() => setDriverMenuOpen((open) => !open)}>
+            <span>{selectedDriver === null ? 'Auto · moving driver' : `Driver #${selectedDriver}`}</span>
+            <span aria-hidden="true">⌄</span>
+          </button>
+          {driverMenuOpen ? <div className="driver-picker-menu" id="driver-picker-menu"
+            aria-label="Driver to follow">
+            <button type="button" aria-current={selectedDriver === null}
+              onClick={() => { setSelectedDriver(null); setDriverMenuOpen(false) }}>
+              Auto · moving driver</button>
+            {drivers.map((driver) => <button type="button" key={driver.id}
+              aria-current={selectedDriver === driver.id}
+              onClick={() => { setSelectedDriver(driver.id); setDriverMenuOpen(false) }}>
+              Driver #{driver.id} · {driver.status.replaceAll('_', ' ')}
+            </button>)}
+          </div> : null}
+        </div> : null}
+      </div>
 
-        {metrics ? <section className="side-card results-card"><div className="eyebrow">03 / FINAL RESULTS</div>
-          <h2>Run complete</h2><div className="result-row"><span>Avg pickup wait</span>
+      <div className="scene-overlay scene-overlay-top"><span className="live-indicator" />
+        {connection === 'live' ? 'PLAYING' : connection === 'finished'
+          ? 'RUN COMPLETE' : 'READY TO SIMULATE'}</div>
+      {viewMode === 'follow' && milestones.length > 0 ? <div className="milestone-stack"
+        role="status" aria-live="polite">
+        {milestones.map((item) => <div className={`milestone-toast ${item.kind}`} key={item.id}>
+          <span className="milestone-plus">+1</span>
+          <span><strong>{item.kind === 'pickup' ? 'ORDER PICKED UP' : 'ORDER DELIVERED'}</strong>
+            <small>Driver #{item.driverId} · Order #{item.orderId}</small></span>
+        </div>)}
+      </div> : null}
+      {drivers.length === 0 ? <div className="scene-empty">
+        <span className="scene-empty-icon">↗</span>
+        <strong>Your city is ready.</strong>
+        <span>Choose Configure run to start the simulation.</span>
+      </div> : null}
+      <div className="scene-overlay scene-overlay-bottom">
+        <span><i className="legend-dot available" /> Available</span>
+        <span><i className="legend-dot pickup" /> To pickup</span>
+        <span><i className="legend-dot delivery" /> Delivering</span>
+        <span><i className="legend-dot order" /> Order pickup</span>
+        <span><i className="legend-dot dropoff" /> Drop-off</span>
+      </div>
+      <div className="timeline-bar"><span>00:00</span><div className="progress-track">
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
+      </div><span>08:00</span></div>
+    </main>
+
+    <dialog className="app-dialog" ref={dialogRef} onClose={() => setPanel(null)}
+      onClick={(event) => { if (event.target === event.currentTarget) setPanel(null) }}>
+      <div className="dialog-heading"><div>
+        <div className="eyebrow">{panel === 'configure' ? 'CONTROL CENTER' : 'LIVE TELEMETRY'}</div>
+        <h2>{panel === 'configure' ? 'Configure run' : 'Fleet snapshot'}</h2>
+      </div><button type="button" className="dialog-close" aria-label="Close panel"
+        onClick={() => setPanel(null)}>×</button></div>
+
+      {panel === 'configure' ? <div className="setup-card">
+        <label>Demand scenario<select value={scenario}
+          onChange={(event) => setScenario(event.target.value as Scenario)}
+          disabled={connection === 'live' || connection === 'preparing'}>
+          <option value="low">Low · 3 orders/hr</option>
+          <option value="medium">Medium · 6 orders/hr</option>
+          <option value="high">High · 7 orders/hr</option>
+        </select></label>
+        <label>Dispatch algorithm<select value={policy}
+          onChange={(event) => setPolicy(event.target.value as Policy)}
+          disabled={connection === 'live' || connection === 'preparing'}>
+          {Object.entries(policyLabels).map(([value, label]) =>
+            <option key={value} value={value}>{label}</option>)}
+        </select></label>
+        <div className="field-row"><label>Seed<select value={seed}
+          onChange={(event) => setSeed(Number(event.target.value))}
+          disabled={connection === 'live' || connection === 'preparing'}>
+          {[1, 2, 3, 4, 5].map((value) => <option key={value} value={value}>{value}</option>)}
+        </select></label>
+          <label>Fleet size<input type="number" min="1" max="100" value={fleetSize}
+            onChange={(event) => setFleetSize(Number(event.target.value))}
+            disabled={connection === 'live' || connection === 'preparing'} /></label></div>
+        <label>Playback speed<select value={speed}
+          onChange={(event) => setSpeed(Number(event.target.value))}
+          disabled={connection === 'live' || connection === 'preparing'}>
+          <option value={120}>120× · 4 minutes</option>
+          <option value={240}>240× · 2 minutes</option>
+          <option value={480}>480× · 1 minute</option>
+        </select></label>
+        <p className="seed-note">The same seed recreates the same starting drivers and orders.</p>
+        <button type="button" className="primary-button" onClick={startRun}
+          disabled={connection === 'live' || connection === 'preparing'}>
+          {connection === 'preparing' ? 'Preparing run…' : '▶  Start simulation'}
+        </button>
+        {(connection === 'finished' || connection === 'error') ?
+          <button type="button" className="text-button" onClick={() => reset()}>Reset view</button> : null}
+        {error ? <p className="error-message">{error}</p> : null}
+      </div> : null}
+
+      {panel === 'fleet' ? <div className="fleet-panel">
+        <div className="stats-grid">
+          <div className="stat"><span>DELIVERED</span><strong>{counts.delivered}</strong></div>
+          <div className="stat"><span>PENDING</span><strong>{counts.pending}</strong></div>
+          <div className="stat"><span>IN PROGRESS</span><strong>{counts.active}</strong></div>
+          <div className="stat"><span>AVAILABLE</span><strong>{counts.available}</strong></div>
+        </div>
+        <div className="selected-driver"><span>FOLLOWED DRIVER</span>
+          <strong>{selected ? `Driver #${selected.id} · ${selected.status.replaceAll('_', ' ')}`
+            : 'No driver selected yet'}</strong>
+        </div>
+        {metrics ? <section className="results-card"><div className="eyebrow">FINAL RESULTS</div>
+          <h3>Run complete</h3>
+          <div className="result-row"><span>Avg pickup wait</span>
             <strong>{decimal(metrics.mean_order_to_pickup_minutes, ' min')}</strong></div>
           <div className="result-row"><span>P95 pickup wait</span>
             <strong>{decimal(metrics.p95_order_to_pickup_minutes, ' min')}</strong></div>
@@ -355,14 +394,39 @@ export default function App() {
           <div className="result-row"><span>Empty travel</span>
             <strong>{decimal(metrics.empty_travel_miles, ' mi')}</strong></div>
         </section> : null}
-
-        <section className="side-card feed-card"><div className="eyebrow">EVENT LOG</div>
-          <h2>Recent activity</h2>
-          {feed.length ? <div className="feed-list">{feed.map((item, index) => <div className="feed-item" key={`${item.time}-${index}`}>
-            <span>{timeLabel(item.time)}</span><p>{item.text}</p>
-          </div>)}</div> : <p className="feed-empty">Events will appear here when the run begins.</p>}
-        </section>
-      </aside>
-    </main>
+        {comparison ? <section className="comparison-section">
+          <div className="eyebrow">SAME SEED · SAME ORDERS · SAME ROAD GRID</div>
+          <h3>Policy comparison</h3>
+          <p>One eight-hour scenario, replayed independently for each policy.</p>
+          <h4>Orders completed <small>higher is better</small></h4>
+          {comparisonRows.map(([name, label]) => <div className="bar-row" key={name}>
+            <span>{label}</span><div className="bar-track"><div className="bar-fill"
+              style={{ width: `${comparison[name].completed_orders / maxCompleted * 100}%` }} /></div>
+            <strong>{comparison[name].completed_orders}</strong>
+          </div>)}
+          <h4>Average pickup wait <small>lower is better</small></h4>
+          {comparisonRows.map(([name, label]) => <div className="bar-row" key={name}>
+            <span>{label}</span><div className="bar-track"><div className="bar-fill wait"
+              style={{ width: `${(comparison[name].mean_order_to_pickup_minutes ?? 0) / maxPickupWait * 100}%` }} /></div>
+            <strong>{decimal(comparison[name].mean_order_to_pickup_minutes, ' min')}</strong>
+          </div>)}
+          <div className="comparison-details">{comparisonRows.map(([name, label]) =>
+            <div className="policy-detail" key={name}>
+              <h4>{label}</h4>
+              <div className="detail-grid">
+                <span>P95 pickup <strong>{decimal(comparison[name].p95_order_to_pickup_minutes, ' min')}</strong></span>
+                <span>Avg delivery <strong>{decimal(comparison[name].mean_order_to_delivery_minutes, ' min')}</strong></span>
+                <span>Unfinished <strong>{comparison[name].unfinished_orders}</strong></span>
+                <span>Utilization <strong>{comparison[name].driver_utilization == null ? '—' :
+                  `${(comparison[name].driver_utilization * 100).toFixed(1)}%`}</strong></span>
+                <span>Empty travel <strong>{decimal(comparison[name].empty_travel_miles, ' mi')}</strong></span>
+                <span>Dispatch time <strong>{decimal(comparison[name].policy_runtime_ms, ' ms')}</strong></span>
+              </div>
+            </div>)}
+          </div>
+          <p className="comparison-note">A missing wait means no order was picked up. Matching minimizes each dispatch snapshot, not the entire run.</p>
+        </section> : <p className="feed-empty">Run a simulation to compare all three policies.</p>}
+      </div> : null}
+    </dialog>
   </div>
 }

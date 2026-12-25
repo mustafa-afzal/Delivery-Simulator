@@ -33,6 +33,7 @@ export type FinalMetrics = {
   unfinished_orders: number
   driver_utilization: number | null
   empty_travel_miles: number
+  policy_runtime_ms: number
 }
 
 export type StreamMessage = {

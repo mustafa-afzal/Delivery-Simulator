@@ -18,7 +18,7 @@ from .travel import GridRoadTravelTime
 
 PolicyName = Literal["oldest_order_greedy", "cheapest_pair_greedy", "optimal_matching"]
 ScenarioName = Literal["low", "medium", "high"]
-LIVE_DEMAND_RATES_PER_HOUR = {"low": 2.0, "medium": 3.0, "high": 6.0}
+LIVE_DEMAND_RATES_PER_HOUR = {"low": 3.0, "medium": 6.0, "high": 7.0}
 
 
 class RunRequest(BaseModel):
@@ -38,7 +38,7 @@ class PreparedRun:
     metrics: dict[str, object]
 
 
-app = FastAPI(title="DispatchLab API")
+app = FastAPI(title="Food Delivery Simulator API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -62,21 +62,31 @@ def create_run(request: RunRequest) -> dict[str, object]:
         location_mode="road_grid",
     )
     inputs = generate_scenario(settings, request.seed)
-    drivers, orders = inputs.fresh_state()
-    simulation = DeliverySimulation(
-        drivers, orders, GridRoadTravelTime(), 3.0, POLICIES[request.policy](),
-    )
-    simulation.run_until(request.duration_minutes)
+    comparison: dict[str, dict[str, object]] = {}
+    selected_timeline: list[dict[str, object]] = []
+    selected_metrics: dict[str, object] = {}
+    for policy_name, policy_type in POLICIES.items():
+        drivers, orders = inputs.fresh_state()
+        simulation = DeliverySimulation(
+            drivers, orders, GridRoadTravelTime(), 3.0, policy_type(),
+        )
+        simulation.run_until(request.duration_minutes)
+        policy_metrics = asdict(calculate_metrics(simulation))
+        comparison[policy_name] = policy_metrics
+        if policy_name == request.policy:
+            selected_timeline = simulation.timeline
+            selected_metrics = policy_metrics
     run_id = str(uuid4())
     _runs[run_id] = PreparedRun(
         request=request,
         drivers=[{"id": item.id, "position": [item.position.x, item.position.y]}
                  for item in inputs.drivers],
-        timeline=simulation.timeline,
-        metrics=asdict(calculate_metrics(simulation)),
+        timeline=selected_timeline,
+        metrics=selected_metrics,
     )
-    return {"run_id": run_id, "event_count": len(simulation.timeline),
-            "duration_minutes": request.duration_minutes}
+    return {"run_id": run_id, "event_count": len(selected_timeline),
+            "duration_minutes": request.duration_minutes,
+            "generated_orders": len(inputs.orders), "comparison": comparison}
 
 
 @app.websocket("/api/runs/{run_id}/stream")

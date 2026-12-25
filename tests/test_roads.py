@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from dispatchlab import (
+from delivery_simulator import (
     DeliverySimulation, Driver, GridRoadTravelTime, Order, Position,
     ScenarioSettings, generate_scenario,
 )
