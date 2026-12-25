@@ -16,3 +16,32 @@
     - Still need to better understand the algos we are implementing and project logistics
 - Tests and results: Passed 6 te
 - Next task:
+
+## Session: 12/23 | Algorithm Implementation + Benchmarking
+
+- What I implemented: 
+    - Implemented 3 algorithms: greedy oldest order, greedy cheapest pair,
+        and optimal matching
+    - Also implemented methodology for benchmarking using seeds
+- What I learned:
+    - I learned that you can use seeds to reproduce the same output
+        given the same seed, kind of like a hash function, and this
+        allows us to create multiple mutable copies of data so algos 
+        can receive similar starting conditions
+    - I learned how the 3 algorithms work, what separates them, and 
+        our hypothesis that optimal matching would be most efficient
+        was correct based on our observable data.
+- Technical decisions and why:
+    - Constant-rate Poisson arrivals at 10, 20, and 40 orders per hour
+        depending on demand levels, constant rate was easier to implement,
+        can make it more realistic later on.
+    - Run each scenario for 8 simulated hours, hard cutoff
+    - Give all three policies fresh copies of same seeded inputs
+    - 20 drivers, and 10 x 10 mile fixed city for now
+
+- What I still don't understand: Review why optimal matching was faster,
+    what could be the reason for that, it makes sense intuitively but
+    read up on it more to figure out why, try to come up with a "proof"
+    kind of thing
+- Tests and results: 44 tests passed
+- Next task: Implement 3D city overview first, then follow-driver camera

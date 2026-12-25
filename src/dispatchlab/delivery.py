@@ -20,6 +20,7 @@ class DeliverySimulation:
     clock: Simulation = field(default_factory=Simulation, init=False)
     orders: dict[int, Order] = field(default_factory=dict, init=False)
     history: list[tuple[float, str, int | None]] = field(default_factory=list, init=False)
+    timeline: list[dict[str, object]] = field(default_factory=list, init=False)
     assignment_history: list[tuple[float, int, int]] = field(default_factory=list, init=False)
     pickup_times: dict[int, float] = field(default_factory=dict, init=False)
     dropoff_times: dict[int, float] = field(default_factory=dict, init=False)
@@ -55,14 +56,28 @@ class DeliverySimulation:
         self.clock.run_until(end_time, self._handle)
         self.horizon_minutes = end_time
 
+    def _record(self, time: float, kind: str, data: dict[str, object]) -> None:
+        self.timeline.append({
+            "type": kind,
+            "sim_time_minutes": time,
+            "sequence": len(self.timeline),
+            "data": data,
+        })
+
     def _handle(self, clock: Simulation, event: Event) -> None:
         if event.kind == "arrival":
             order = event.payload
             assert isinstance(order, Order)
             self.orders[order.id] = order
             self.history.append((clock.time, "arrival", order.id))
+            self._record(clock.time, "order_arrived", {
+                "order_id": order.id,
+                "pickup": [order.pickup.x, order.pickup.y],
+                "dropoff": [order.dropoff.x, order.dropoff.y],
+            })
         elif event.kind == "dispatch":
             self.history.append((clock.time, "dispatch", None))
+            self._record(clock.time, "dispatch", {})
             available = sorted(
                 (driver for driver in self.drivers if driver.status is DriverStatus.AVAILABLE),
                 key=lambda driver: driver.id,
@@ -91,12 +106,24 @@ class DeliverySimulation:
                 for driver_id, order_id in pairs:
                     driver = drivers_by_id[driver_id]
                     order = orders_by_id[order_id]
-                    minutes = self.travel.minutes(driver.position, order.pickup)
-                    empty_miles = self.travel.miles(driver.position, order.pickup)
+                    route = self.travel.route(driver.position, order.pickup)
+                    minutes = route.duration_minutes
+                    empty_miles = route.distance_miles
                     assign(driver, order)
                     self.empty_travel_miles += empty_miles
                     self.history.append((clock.time, "assigned", order.id))
                     self.assignment_history.append((clock.time, driver.id, order.id))
+                    self._record(clock.time, "driver_assigned", {
+                        "driver_id": driver.id, "order_id": order.id,
+                    })
+                    self._record(clock.time, "leg_started", {
+                        "driver_id": driver.id, "order_id": order.id,
+                        "phase": "to_pickup",
+                        "from": [driver.position.x, driver.position.y],
+                        "to": [order.pickup.x, order.pickup.y],
+                        "waypoints": [[point.x, point.y] for point in route.waypoints],
+                        "arrival_time_minutes": clock.time + minutes,
+                    })
                     clock.schedule(clock.time + minutes, "pickup", (driver.id, order.id))
         elif event.kind == "pickup":
             driver_id, order_id = event.payload
@@ -105,7 +132,19 @@ class DeliverySimulation:
             pickup(driver, order)
             self.pickup_times[order.id] = clock.time
             self.history.append((clock.time, "pickup", order.id))
-            minutes = self.travel.minutes(order.pickup, order.dropoff)
+            self._record(clock.time, "order_picked_up", {
+                "driver_id": driver.id, "order_id": order.id,
+            })
+            route = self.travel.route(order.pickup, order.dropoff)
+            minutes = route.duration_minutes
+            self._record(clock.time, "leg_started", {
+                "driver_id": driver.id, "order_id": order.id,
+                "phase": "to_dropoff",
+                "from": [order.pickup.x, order.pickup.y],
+                "to": [order.dropoff.x, order.dropoff.y],
+                "waypoints": [[point.x, point.y] for point in route.waypoints],
+                "arrival_time_minutes": clock.time + minutes,
+            })
             clock.schedule(clock.time + minutes, "dropoff", (driver.id, order.id))
         elif event.kind == "dropoff":
             driver_id, order_id = event.payload
@@ -114,5 +153,9 @@ class DeliverySimulation:
             deliver(driver, order)
             self.dropoff_times[order.id] = clock.time
             self.history.append((clock.time, "dropoff", order.id))
+            self._record(clock.time, "order_delivered", {
+                "driver_id": driver.id, "order_id": order.id,
+                "position": [driver.position.x, driver.position.y],
+            })
         else:
             raise ValueError(f"unknown event kind: {event.kind}")
