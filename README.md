@@ -1,35 +1,111 @@
 # Food Delivery Simulator
 
-A deterministic, discrete-event delivery dispatch simulator with three assignment policies, reproducible benchmarks, and a live 3D city dashboard.
+A delivery dispatch simulator that compares three driver–order assignment policies under the same generated demand. A deterministic Python engine produces the outcomes; a FastAPI WebSocket replays them in a 3D React city.
 
-Event times are simulated minutes starting at zero. The engine jumps to the next event time without waiting in real time. Events with equal times run in scheduling order. A handler may schedule more events at the current or a future time, but cannot schedule them in the past.
+## What it does
 
-## Development setup
+- Generates drivers, pickup/drop-off locations, and random order arrivals from a reproducible seed.
+- Dispatches available drivers to the oldest eligible orders every three simulated minutes.
+- Compares **oldest-order greedy**, **cheapest-pair greedy**, and **minimum-cost matching** using pickup travel time as the assignment cost.
+- Shows cars following a synthetic road grid in a city overview or follow-driver view. Pickup and delivery notifications come from engine events.
+- Reports pickup/delivery times, completed and unfinished orders, driver utilization, empty travel, and dispatch-policy runtime.
 
-Create a Python 3.11+ virtual environment, activate it, and install the package with its `dev` optional dependencies. Run the tests with `python -m pytest`.
+The browser offers a single-seed comparison after each run. The command-line benchmark runs multiple seeds and demand levels for a more useful comparison. Neither result models real-world traffic or delivery operations.
 
-For events at the same simulated time, lower event priority runs first; within a priority, scheduling order breaks ties. Delivery events have priority 0 and dispatch ticks have priority 1, so arrivals and drop-offs can affect that tick.
+## Architecture
 
-Driver and order models support assignment, pickup, and delivery transitions. `DeliverySimulation` runs drivers and an order stream through a finite horizon. It dispatches every three simulated minutes, starting at minute zero. At each tick, the oldest pending orders (up to the number of available drivers) are eligible. `OldestOrderGreedy` gives each eligible order its nearest remaining driver. `CheapestPairGreedy` repeatedly takes the cheapest available pair from that same eligible set. `OptimalMatching` uses SciPy to minimize the total pickup time for that same dispatch snapshot. Coordinates are miles and the default Euclidean travel model uses a configurable effective speed of 15 mph.
+```mermaid
+flowchart LR
+    S[Seeded scenario generator] --> E[Discrete-event simulation]
+    P[Assignment policies] --> E
+    T[Travel-time model] --> E
+    E --> B[Multi-seed benchmark]
+    E --> A[FastAPI: prepared run + WebSocket]
+    A --> U[React + TypeScript 3D city]
+```
 
-`generate_scenario` uses a local seeded random generator to produce initial driver positions and Poisson order arrivals in a square city. The default scenario settings use 20 drivers, a 10 × 10 mile city, and an eight-hour horizon; low, medium, and high demand use 10, 20, and 40 average arrivals per hour. `ScenarioInput.fresh_state()` creates independent mutable drivers and orders for each policy run. Arrivals and dispatch ticks at the horizon are skipped; deliveries completed exactly at the horizon count.
+| Layer | Responsibility |
+| --- | --- |
+| `src/delivery_simulator/` | Owns the event queue, driver/order states, assignment policies, routing, and metrics. It runs without a server or browser. |
+| `src/delivery_simulator/api.py` | Prepares a run and replays the engine's event timeline over a paced WebSocket. It does not decide assignments or event times. |
+| `web/` | Renders the city with React, TypeScript, and React Three Fiber. It interpolates cars between backend timestamps; animation never changes simulation state. |
+| `src/delivery_simulator/benchmark.py` | Replays identical generated inputs across policies and records per-run metrics and input digests. |
 
-`calculate_metrics` reports mean and nearest-rank P95 order-to-pickup and order-to-delivery times, completed and unfinished orders, driver utilization from assignment through delivery (clipped at the horizon), empty miles traveled to pickups, and wall-clock time spent inside policy calls. Time statistics with no observations and utilization with no driver-time are unavailable (`None`).
+### How one run works
 
-Run `python -m delivery_simulator.benchmark` for the low, medium, and high scenarios across ten fixed seeds. The command prints JSON containing every run, its input SHA-256 digest, and a per-policy summary that averages run-level metrics across seeds. Use `--seeds` and `--scenarios` to select smaller experiments. Simulation outcomes reproduce for the same inputs; policy runtime is a wall-clock measurement and can vary.
+1. A local seeded random generator creates starting drivers and a Poisson stream of orders. Each order has an arrival time, pickup point, and drop-off point.
+2. A priority queue processes events by **time, priority, then insertion sequence**. The simulation clock jumps directly to the next event; it does not wait in real time. Arrivals, pickups, and drop-offs at a dispatch time are processed before that dispatch tick.
+3. At each three-minute tick, the engine takes the oldest pending orders, up to the number of available drivers. Every policy receives that same eligible set and returns one-to-one driver–order pairs.
+4. Assignment schedules travel to pickup; pickup schedules travel to drop-off. A driver handles at most one order at a time. Orders move from pending → assigned → picked up → delivered; drivers move from available → to pickup → to drop-off → available.
+5. The run stops at a fixed eight-hour simulated horizon. Work still in progress remains unfinished. Metrics use only events reached by that cutoff.
+6. The API replays the selected policy's events at the chosen playback speed. At 240×, eight simulated hours take about two real minutes. The frontend uses route waypoints and scheduled arrival times to draw movement between events.
 
-The first measured comparison is in [benchmarks/initial_report.md](benchmarks/initial_report.md), with per-run data in [benchmarks/initial_results.json](benchmarks/initial_results.json).
+The live city uses a 10 × 10 mile grid with one-mile road segments. Dijkstra's algorithm finds connected routes for assignment costs, travel time, and animation. The separate command-line benchmark currently uses continuous coordinates and Euclidean distance at an effective 15 mph. The `TravelTime` interface keeps routing replaceable.
 
-## Live 3D city
+### Assignment policies
 
-Start the API with `uvicorn delivery_simulator.api:app --reload` from the project root. In another terminal, install the frontend with `npm install` in `web/`, then start it with `npm run dev`. Run frontend camera checks with `npm test`. Open the local Vite URL. The default eight-hour run plays in about two minutes at 240× speed.
+| Policy | Decision at one dispatch tick |
+| --- | --- |
+| Oldest-order greedy | For each eligible order in arrival order, choose its nearest remaining driver. |
+| Cheapest-pair greedy | Repeatedly take the cheapest remaining driver–order pair. |
+| Optimal matching | Build the full pickup-time cost matrix and use SciPy's `linear_sum_assignment` to minimize its total cost. |
 
-The API creates a seeded run at `POST /api/runs`. Its response also compares all three policies on fresh copies of the same generated road-grid scenario; the selected policy is streamed to the city view. `WS /api/runs/{run_id}/stream` sends `run_started`, timestamped engine events, and `run_finished` with final metrics. Live low, medium, and high demand average 3, 6, and 7 orders per hour with the default five-driver fleet. These are Poisson averages, so individual runs vary. Live runs place drivers and orders on a one-mile street grid. Dijkstra's algorithm finds connected road waypoints; the same route sets dispatch costs, travel time, and the car's visible path. Each `leg_started` event includes those waypoints and the scheduled arrival time. Pickup and delivery state changes come from the engine's events.
+“Optimal” refers to **that dispatch snapshot**, not the entire future run. A lower assignment cost can still lead to different later availability, pickup waits, or completed-order counts. When only one order is eligible, all three policies can make the same choice.
 
-The city fills the browser viewport. **Configure run** and **Fleet snapshot** open panels over it; the activity log has been removed. The run configuration offers seeds 1–5 for easy replay. After playback finishes, Fleet snapshot shows bars for completed orders and average pickup wait across policies, plus stacked summaries of other metrics without horizontal scrolling. That is one seeded scenario, so use the separate multi-seed benchmark for broader conclusions. Choose **City overview** or **Follow driver** before or during a run. The compact **Driver to follow** picker starts in **Auto · moving driver** mode: it follows a moving car, switches when that car stops and another is moving, and waits on the current car if none are moving. Choose a numbered driver or click a car to keep following that specific driver. In follow mode, a brief yellow popup marks pickups and a green popup marks deliveries by the driver on screen; backend events determine their timing. The camera and car heading ease through turns while their positions remain on the road route. Road and vehicle widths are styled for legibility in 3D; they do not change simulated miles or travel time. Runs are held in API process memory, and playback controls beyond choosing speed before launch are future work.
+### Fair comparisons
 
-The city view uses dark asphalt, short yellow center dashes between intersections, and repeatable building variations with doors, windows, roofs, and sidewalks. These visual details do not change the road graph or benchmark inputs.
+For each scenario and seed, the benchmark generates one immutable input stream, then gives each policy a fresh mutable copy of the same drivers and orders. Fleet size, travel model, dispatch interval, and cutoff stay fixed. The live comparison follows the same rule on the road grid; only the chosen policy is animated.
 
-The existing published benchmark still uses seeded continuous coordinates and Euclidean travel, so its results are a separate baseline from the single-scenario road-grid comparison in the live app.
+The live presets use **5 drivers** and average **3 / 6 / 7 orders per hour** for low / medium / high demand. The published benchmark uses **20 drivers** and **10 / 20 / 40 orders per hour** with the Euclidean model. These are separate experiments. Poisson arrivals vary from run to run, but repeating a seed recreates the same inputs. Policy runtime is measured with a wall clock and can vary even when simulation outcomes match.
 
-The message contract is described in [docs/live-protocol.md](docs/live-protocol.md).
+See the [initial benchmark report](benchmarks/initial_report.md) and its [per-run data](benchmarks/initial_results.json). The [WebSocket protocol](docs/live-protocol.md) describes the live messages.
+
+## Run locally
+
+Requires Python 3.11+ and Node.js/npm. From the repository root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+uvicorn delivery_simulator.api:app --reload
+```
+
+In another terminal:
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (normally `http://localhost:5173`). Use **Configure run** to choose demand, policy, seed, fleet size, and playback speed. **Fleet snapshot** shows live counts and, after playback, the three-policy comparison.
+
+To run the multi-seed benchmark from the repository root:
+
+```bash
+python -m delivery_simulator.benchmark --seeds 1 2 3 4 5
+```
+
+To check the project:
+
+```bash
+python -m pytest
+cd web
+npm test
+npm run build
+```
+
+## What I learned
+
+- **Deterministic event processing:** A timestamp alone is not enough to define same-time behavior. Priority and insertion sequence make event order explicit, and rejecting past events keeps the clock monotonic.
+- **Fair experiments:** A seed reproduces random inputs; fresh copies keep one policy's state changes from leaking into another policy's run. Equal inputs do not guarantee different outcomes.
+- **Greedy versus optimal matching:** Choosing the cheapest pair immediately can prevent a lower-cost total assignment. Minimum-cost matching considers the full cost matrix, but only for the current dispatch tick.
+- **Routing versus assignment:** Dijkstra finds a path between two locations; bipartite matching chooses which driver serves which order. They solve different parts of the system.
+- **Simulation time versus playback time:** The Python engine owns pickup and delivery timestamps. The WebSocket controls when viewers see those events, while the frontend interpolates positions without changing the result.
+- **System boundaries and testing:** Keeping the engine independent makes it possible to test lifecycle rules and hand-calculated routes without starting FastAPI or the 3D client. Multi-seed benchmarks and the live demo answer different questions.
+- **Engineering workflow:** I practiced building bounded features on branches, running focused tests, and preparing changes for independent review.
+
+## Current limits
+
+The city is synthetic, roads are equally weighted, speed is fixed, and arrival rates are constant within a run. The API stores prepared runs in one process's memory; there is no persistence or pause/resume yet. A single live seed is a demonstration, not evidence that one policy always wins. The next useful extensions are weighted road travel, changing demand over time, and broader road-grid benchmarks.

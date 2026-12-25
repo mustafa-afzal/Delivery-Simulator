@@ -4,7 +4,7 @@ The Python simulation determines assignments, pickup/drop-off times, and final m
 
 ## Connections
 
-- `POST /api/runs`: JSON body with `scenario` (`low`, `medium`, `high`), `policy`, `seed`, `fleet_size`, `duration_minutes`, and `playback_speed`. Returns `run_id`, `event_count`, and `duration_minutes`.
+- `POST /api/runs`: JSON body with `scenario` (`low`, `medium`, `high`), `policy`, `seed`, `fleet_size`, `duration_minutes`, and `playback_speed`. Returns `run_id`, `event_count`, `duration_minutes`, `generated_orders`, and same-input `comparison` metrics for all three policies.
 - `WS /api/runs/{run_id}/stream`: sends an initial state, ordered simulation events, and final metrics. A missing run ID closes with WebSocket code 1008.
 
 Every message has `type`, `sim_time_minutes`, `sequence`, and `data`. The sequence breaks ties between messages at the same simulated time.
