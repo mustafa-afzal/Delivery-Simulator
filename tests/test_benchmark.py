@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import pytest
 
-from dispatchlab.benchmark import POLICIES, run_benchmark
-from dispatchlab.scenarios import ScenarioSettings
+from delivery_simulator.benchmark import POLICIES, run_benchmark
+from delivery_simulator.scenarios import ScenarioSettings
 
 
 def test_each_policy_replays_the_same_inputs_for_each_seed() -> None:

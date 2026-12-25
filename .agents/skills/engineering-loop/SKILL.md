@@ -1,8 +1,8 @@
 ---
 name: engineering-loop
-description: Apply before designing, implementing, or reviewing meaningful DispatchLab changes. Preserve developer understanding while shipping quickly.
+description: Apply before designing, implementing, or reviewing meaningful Food Delivery Simulator changes. Preserve developer understanding while shipping quickly.
 ---
-# DispatchLab engineering loop
+# Food Delivery Simulator engineering loop
 
 ## Mission
 Ship a working, tested product quickly. Mustafa owns the technical decisions; AI accelerates execution. Never equate generated code with demonstrated understanding.
@@ -22,7 +22,7 @@ Ship a working, tested product quickly. Mustafa owns the technical decisions; AI
 - Ask before destructive actions, secrets exposure, or publishing externally. Never commit credentials.
 - Mustafa performs all Git operations that change repository state. When guiding him, describe the Git action and its purpose at a high level; do not give terminal commands unless he explicitly asks for them.
 
-## DispatchLab technical standards
+## Food Delivery Simulator technical standards
 - Keep simulation logic independent of the UI and transport layer.
 - Use reproducible seeds and pre-generated arrival streams for fair policy comparisons.
 - Specify the cost function, matching cardinality, dispatch cadence, and tie-breaking rules.

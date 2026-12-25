@@ -1,6 +1,6 @@
 import pytest
 
-from dispatchlab import Event, Simulation
+from delivery_simulator import Event, Simulation
 
 
 def test_events_run_in_time_then_insertion_order() -> None:

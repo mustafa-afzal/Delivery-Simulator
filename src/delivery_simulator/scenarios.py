@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import math
 import random
+from typing import Literal
 
 from .models import Driver, Order, Position
 
@@ -16,6 +17,7 @@ class ScenarioSettings:
     fleet_size: int = 20
     city_size_miles: float = 10.0
     duration_minutes: float = 480.0
+    location_mode: Literal["uniform", "road_grid"] = "uniform"
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.arrival_rate_per_hour) or self.arrival_rate_per_hour < 0:
@@ -26,6 +28,8 @@ class ScenarioSettings:
             raise ValueError("city size must be finite and positive")
         if not math.isfinite(self.duration_minutes) or self.duration_minutes <= 0:
             raise ValueError("duration must be finite and positive")
+        if self.location_mode == "road_grid" and not float(self.city_size_miles).is_integer():
+            raise ValueError("road-grid city size must be a whole number of miles")
 
 
 @dataclass(frozen=True)
@@ -61,6 +65,9 @@ def generate_scenario(settings: ScenarioSettings, seed: int) -> ScenarioInput:
     rng = random.Random(seed)
 
     def point() -> Position:
+        if settings.location_mode == "road_grid":
+            limit = int(settings.city_size_miles) + 1
+            return Position(rng.randrange(limit), rng.randrange(limit))
         return Position(rng.uniform(0, settings.city_size_miles),
                         rng.uniform(0, settings.city_size_miles))
 

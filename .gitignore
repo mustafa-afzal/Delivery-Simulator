@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 *.egg-info/
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+.playwright-cli/

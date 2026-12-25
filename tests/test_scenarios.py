@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from dispatchlab import (
+from delivery_simulator import (
     DEMAND_RATES_PER_HOUR, ScenarioSettings, generate_scenario,
 )
 

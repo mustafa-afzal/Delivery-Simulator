@@ -2,7 +2,7 @@ from itertools import permutations
 
 import pytest
 
-from dispatchlab import (
+from delivery_simulator import (
     CheapestPairGreedy, DeliverySimulation, Driver, DriverCandidate,
     EuclideanTravelTime, OptimalMatching, Order, OrderCandidate, OrderStatus,
     Position,
