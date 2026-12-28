@@ -2,6 +2,7 @@
 
 import asyncio
 from dataclasses import asdict, dataclass
+import os
 from typing import Literal
 from uuid import uuid4
 
@@ -12,13 +13,12 @@ from pydantic import BaseModel, Field
 from .benchmark import POLICIES
 from .delivery import DeliverySimulation
 from .metrics import calculate_metrics
-from .scenarios import ScenarioSettings, generate_scenario
+from .scenarios import LIVE_DEMAND_RATES_PER_HOUR, ScenarioSettings, generate_scenario
 from .travel import GridRoadTravelTime
 
 
 PolicyName = Literal["oldest_order_greedy", "cheapest_pair_greedy", "optimal_matching"]
 ScenarioName = Literal["low", "medium", "high"]
-LIVE_DEMAND_RATES_PER_HOUR = {"low": 3.0, "medium": 6.0, "high": 7.0}
 
 
 class RunRequest(BaseModel):
@@ -38,10 +38,18 @@ class PreparedRun:
     metrics: dict[str, object]
 
 
+def allowed_browser_origins() -> list[str]:
+    """Allow the local Vite app and configured deployed frontend origins."""
+    local = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    deployed = (origin.strip() for origin in
+                os.getenv("DELIVERY_SIMULATOR_ALLOWED_ORIGINS", "").split(","))
+    return local + [origin for origin in deployed if origin]
+
+
 app = FastAPI(title="Food Delivery Simulator API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=allowed_browser_origins(),
     allow_methods=["POST", "GET"],
     allow_headers=["*"],
 )
