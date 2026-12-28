@@ -40,7 +40,7 @@ flowchart LR
 5. The run stops at a fixed eight-hour simulated horizon. Work still in progress remains unfinished. Metrics use only events reached by that cutoff.
 6. The API replays the selected policy's events at the chosen playback speed. At 240×, eight simulated hours take about two real minutes. The frontend uses route waypoints and scheduled arrival times to draw movement between events.
 
-The live city uses a 10 × 10 mile grid with one-mile road segments. Dijkstra's algorithm finds connected routes for assignment costs, travel time, and animation. The separate command-line benchmark currently uses continuous coordinates and Euclidean distance at an effective 15 mph. The `TravelTime` interface keeps routing replaceable.
+The live city uses a 10 × 10 mile grid with one-mile road segments. Dijkstra's algorithm finds connected routes for assignment costs, travel time, and animation. The benchmark supports both this road-grid model and a continuous-coordinate Euclidean baseline at an effective 15 mph. The `TravelTime` interface keeps routing replaceable.
 
 ### Assignment policies
 
@@ -56,9 +56,9 @@ The live city uses a 10 × 10 mile grid with one-mile road segments. Dijkstra's 
 
 For each scenario and seed, the benchmark generates one immutable input stream, then gives each policy a fresh mutable copy of the same drivers and orders. Fleet size, travel model, dispatch interval, and cutoff stay fixed. The live comparison follows the same rule on the road grid; only the chosen policy is animated.
 
-The live presets use **5 drivers** and average **3 / 6 / 7 orders per hour** for low / medium / high demand. The published benchmark uses **20 drivers** and **10 / 20 / 40 orders per hour** with the Euclidean model. These are separate experiments. Poisson arrivals vary from run to run, but repeating a seed recreates the same inputs. Policy runtime is measured with a wall clock and can vary even when simulation outcomes match.
+The live presets and road-grid benchmark use **5 drivers** and average **3 / 6 / 7 orders per hour** for low / medium / high demand. The Euclidean baseline uses **20 drivers** and **10 / 20 / 40 orders per hour**. These are separate experiments. Poisson arrivals vary from run to run, but repeating a seed recreates the same inputs. Policy runtime is measured with a wall clock and can vary even when simulation outcomes match.
 
-See the [initial benchmark report](benchmarks/initial_report.md) and its [per-run data](benchmarks/initial_results.json). The [WebSocket protocol](docs/live-protocol.md) describes the live messages.
+See the [20-seed road-grid report](benchmarks/road_grid_report.md) and its [per-run data](benchmarks/road_grid_results.json), alongside the earlier [Euclidean baseline](benchmarks/initial_report.md). The [WebSocket protocol](docs/live-protocol.md) describes the live messages.
 
 ## Run locally
 
@@ -87,6 +87,16 @@ To run the multi-seed benchmark from the repository root:
 python -m delivery_simulator.benchmark --seeds 1 2 3 4 5
 ```
 
+To reproduce the road-grid report with the live demand presets:
+
+```bash
+python -m delivery_simulator.benchmark --travel-model road_grid --seed-count 20 \
+  --json-out benchmarks/road_grid_results.json \
+  --markdown-out benchmarks/road_grid_report.md
+```
+
+The report records per-seed differences against oldest-order greedy. Negative pickup-wait differences mean a policy had a shorter wait on the same generated orders. Wall-clock policy runtime will change between reruns.
+
 To check the project:
 
 ```bash
@@ -96,10 +106,18 @@ npm test
 npm run build
 ```
 
+## CI and deployment
+
+GitHub Actions runs the Python tests, frontend tests, and Vite production build
+on pushes and pull requests. The live app can be hosted with Vercel for the
+frontend and a free Render Python web service for the FastAPI/WebSocket backend.
+See the [deployment guide](docs/deployment.md) for the service settings, browser
+origin configuration, and live smoke test.
+
 ## What I learned
 
 - **Deterministic event processing:** A timestamp alone is not enough to define same-time behavior. Priority and insertion sequence make event order explicit, and rejecting past events keeps the clock monotonic.
-- **Fair experiments:** A seed reproduces random inputs; fresh copies keep one policy's state changes from leaking into another policy's run. Equal inputs do not guarantee different outcomes.
+- **Fair experiments:** A seed reproduces random inputs; fresh copies keep one policy's state changes from leaking into another policy's run. Pairing results by seed controls for differences in generated orders. Equal inputs do not guarantee different outcomes.
 - **Greedy versus optimal matching:** Choosing the cheapest pair immediately can prevent a lower-cost total assignment. Minimum-cost matching considers the full cost matrix, but only for the current dispatch tick.
 - **Routing versus assignment:** Dijkstra finds a path between two locations; bipartite matching chooses which driver serves which order. They solve different parts of the system.
 - **Simulation time versus playback time:** The Python engine owns pickup and delivery timestamps. The WebSocket controls when viewers see those events, while the frontend interpolates positions without changing the result.
@@ -108,4 +126,4 @@ npm run build
 
 ## Current limits
 
-The city is synthetic, roads are equally weighted, speed is fixed, and arrival rates are constant within a run. The API stores prepared runs in one process's memory; there is no persistence or pause/resume yet. A single live seed is a demonstration, not evidence that one policy always wins. The next useful extensions are weighted road travel, changing demand over time, and broader road-grid benchmarks.
+The city is synthetic, roads are equally weighted, speed is fixed, and arrival rates are constant within a run. The API stores prepared runs in one process's memory; there is no persistence or pause/resume yet. A single live seed is a demonstration, not evidence that one policy always wins. The 20-seed report is descriptive and does not establish statistical significance. The next useful extensions are weighted road travel, changing demand over time, and experiments with different fleet sizes.

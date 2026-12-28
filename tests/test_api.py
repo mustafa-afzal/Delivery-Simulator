@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from delivery_simulator.api import app, LIVE_DEMAND_RATES_PER_HOUR
+from delivery_simulator.api import app, allowed_browser_origins, LIVE_DEMAND_RATES_PER_HOUR
 from delivery_simulator.benchmark import POLICIES
 from delivery_simulator.metrics import calculate_metrics
 from delivery_simulator.travel import GridRoadTravelTime
@@ -32,6 +32,27 @@ def test_timeline_leg_matches_engine_pickup_time() -> None:
     assert pickups[0]["sim_time_minutes"] == legs[0]["data"]["arrival_time_minutes"]
     assert legs[1]["data"]["arrival_time_minutes"] == deliveries[0]["sim_time_minutes"]
     assert [event["sequence"] for event in simulation.timeline] == list(range(len(simulation.timeline)))
+
+
+def test_deployed_browser_origins_are_added_without_losing_local_development(monkeypatch) -> None:
+    monkeypatch.setenv("DELIVERY_SIMULATOR_ALLOWED_ORIGINS",
+                       " https://demo.vercel.app, https://preview.vercel.app, ")
+    assert allowed_browser_origins() == [
+        "http://localhost:5173", "http://127.0.0.1:5173",
+        "https://demo.vercel.app", "https://preview.vercel.app",
+    ]
+
+
+def test_local_origin_preflight_allowed_but_unlisted_origin_blocked() -> None:
+    client = TestClient(app)
+    headers = {"Origin": "http://localhost:5173",
+               "Access-Control-Request-Method": "POST"}
+    response = client.options("/api/runs", headers=headers)
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == headers["Origin"]
+
+    response = client.options("/api/runs", headers={**headers, "Origin": "https://other.example"})
+    assert response.status_code == 400
 
 
 def test_http_run_and_websocket_stream() -> None:

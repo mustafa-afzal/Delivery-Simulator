@@ -1,0 +1,5561 @@
+{
+  "settings": {
+    "low": {
+      "arrival_rate_per_hour": 3.0,
+      "fleet_size": 5,
+      "city_size_miles": 10.0,
+      "duration_minutes": 480.0,
+      "location_mode": "road_grid"
+    },
+    "medium": {
+      "arrival_rate_per_hour": 6.0,
+      "fleet_size": 5,
+      "city_size_miles": 10.0,
+      "duration_minutes": 480.0,
+      "location_mode": "road_grid"
+    },
+    "high": {
+      "arrival_rate_per_hour": 7.0,
+      "fleet_size": 5,
+      "city_size_miles": 10.0,
+      "duration_minutes": 480.0,
+      "location_mode": "road_grid"
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "speed_mph": 15.0,
+  "dispatch_interval_minutes": 3.0,
+  "runs": [
+    {
+      "scenario": "low",
+      "seed": 0,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "2fe9312eabe02d9bd17ca5fa106126d225dd8cda34638f1183746994f1f97ea5",
+      "generated_orders": 23,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 17.752571440330136,
+        "p95_order_to_pickup_minutes": 34.13130931407687,
+        "mean_order_to_delivery_minutes": 42.89542858318728,
+        "p95_order_to_delivery_minutes": 69.5910003284834,
+        "completed_orders": 21,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.37833333333333335,
+        "empty_travel_miles": 97.0,
+        "policy_runtime_ms": 3.221,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 0,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "2fe9312eabe02d9bd17ca5fa106126d225dd8cda34638f1183746994f1f97ea5",
+      "generated_orders": 23,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 17.752571440330136,
+        "p95_order_to_pickup_minutes": 34.13130931407687,
+        "mean_order_to_delivery_minutes": 42.89542858318728,
+        "p95_order_to_delivery_minutes": 69.5910003284834,
+        "completed_orders": 21,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.37833333333333335,
+        "empty_travel_miles": 97.0,
+        "policy_runtime_ms": 3.0035,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 0,
+      "policy": "optimal_matching",
+      "input_sha256": "2fe9312eabe02d9bd17ca5fa106126d225dd8cda34638f1183746994f1f97ea5",
+      "generated_orders": 23,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 17.752571440330136,
+        "p95_order_to_pickup_minutes": 34.13130931407687,
+        "mean_order_to_delivery_minutes": 42.89542858318728,
+        "p95_order_to_delivery_minutes": 69.5910003284834,
+        "completed_orders": 21,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.37833333333333335,
+        "empty_travel_miles": 97.0,
+        "policy_runtime_ms": 3.173789,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 1,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "f11ef21c81bf59b54810b39b5433130b7ac00ac8cfeb2b817679bcf7c1f56355",
+      "generated_orders": 24,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.021869132216423,
+        "p95_order_to_pickup_minutes": 40.28252498025073,
+        "mean_order_to_delivery_minutes": 51.353060909495255,
+        "p95_order_to_delivery_minutes": 82.16474674416479,
+        "completed_orders": 22,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.4658333333333333,
+        "empty_travel_miles": 123.0,
+        "policy_runtime_ms": 3.327875,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 1,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "f11ef21c81bf59b54810b39b5433130b7ac00ac8cfeb2b817679bcf7c1f56355",
+      "generated_orders": 24,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.021869132216423,
+        "p95_order_to_pickup_minutes": 40.28252498025073,
+        "mean_order_to_delivery_minutes": 51.353060909495255,
+        "p95_order_to_delivery_minutes": 82.16474674416479,
+        "completed_orders": 22,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.4658333333333333,
+        "empty_travel_miles": 123.0,
+        "policy_runtime_ms": 3.296458,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 1,
+      "policy": "optimal_matching",
+      "input_sha256": "f11ef21c81bf59b54810b39b5433130b7ac00ac8cfeb2b817679bcf7c1f56355",
+      "generated_orders": 24,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.021869132216423,
+        "p95_order_to_pickup_minutes": 40.28252498025073,
+        "mean_order_to_delivery_minutes": 51.353060909495255,
+        "p95_order_to_delivery_minutes": 82.16474674416479,
+        "completed_orders": 22,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.4658333333333333,
+        "empty_travel_miles": 123.0,
+        "policy_runtime_ms": 3.447126,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 2,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "a6868fb4e5bf8759766cb0da5f6c51aa7d3a3577f51d2d6eb6528a6b47280997",
+      "generated_orders": 17,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 11.47088088946322,
+        "p95_order_to_pickup_minutes": 30.33117400450214,
+        "mean_order_to_delivery_minutes": 34.39739367669209,
+        "p95_order_to_delivery_minutes": 74.33117400450215,
+        "completed_orders": 16,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.22458333333333333,
+        "empty_travel_miles": 42.0,
+        "policy_runtime_ms": 2.781625,
+        "policy_calls": 17
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 2,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "a6868fb4e5bf8759766cb0da5f6c51aa7d3a3577f51d2d6eb6528a6b47280997",
+      "generated_orders": 17,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 11.47088088946322,
+        "p95_order_to_pickup_minutes": 30.33117400450214,
+        "mean_order_to_delivery_minutes": 34.39739367669209,
+        "p95_order_to_delivery_minutes": 74.33117400450215,
+        "completed_orders": 16,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.22458333333333333,
+        "empty_travel_miles": 42.0,
+        "policy_runtime_ms": 2.699375,
+        "policy_calls": 17
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 2,
+      "policy": "optimal_matching",
+      "input_sha256": "a6868fb4e5bf8759766cb0da5f6c51aa7d3a3577f51d2d6eb6528a6b47280997",
+      "generated_orders": 17,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 11.47088088946322,
+        "p95_order_to_pickup_minutes": 30.33117400450214,
+        "mean_order_to_delivery_minutes": 34.39739367669209,
+        "p95_order_to_delivery_minutes": 74.33117400450215,
+        "completed_orders": 16,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.22458333333333333,
+        "empty_travel_miles": 42.0,
+        "policy_runtime_ms": 2.82379,
+        "policy_calls": 17
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 3,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "4dd8ea2aa0c958c670a31c604698c6bcb6241b7bdaf4aa3ed83feabd4b8e2dae",
+      "generated_orders": 17,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.220613948832245,
+        "p95_order_to_pickup_minutes": 53.13503286665872,
+        "mean_order_to_delivery_minutes": 48.647621922597814,
+        "p95_order_to_delivery_minutes": 97.13503286665872,
+        "completed_orders": 14,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.30625,
+        "empty_travel_miles": 96.0,
+        "policy_runtime_ms": 2.542209,
+        "policy_calls": 16
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 3,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "4dd8ea2aa0c958c670a31c604698c6bcb6241b7bdaf4aa3ed83feabd4b8e2dae",
+      "generated_orders": 17,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.220613948832245,
+        "p95_order_to_pickup_minutes": 53.13503286665872,
+        "mean_order_to_delivery_minutes": 48.647621922597814,
+        "p95_order_to_delivery_minutes": 97.13503286665872,
+        "completed_orders": 14,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.30625,
+        "empty_travel_miles": 96.0,
+        "policy_runtime_ms": 2.56054,
+        "policy_calls": 16
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 3,
+      "policy": "optimal_matching",
+      "input_sha256": "4dd8ea2aa0c958c670a31c604698c6bcb6241b7bdaf4aa3ed83feabd4b8e2dae",
+      "generated_orders": 17,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.220613948832245,
+        "p95_order_to_pickup_minutes": 53.13503286665872,
+        "mean_order_to_delivery_minutes": 48.647621922597814,
+        "p95_order_to_delivery_minutes": 97.13503286665872,
+        "completed_orders": 14,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.30625,
+        "empty_travel_miles": 96.0,
+        "policy_runtime_ms": 2.614208,
+        "policy_calls": 16
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 4,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "a0fe13e1baa8e2489e2a3b2220ec0073b6cb27cd3bf9b1c18182402b689656e5",
+      "generated_orders": 34,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.13269138043389,
+        "p95_order_to_pickup_minutes": 73.40277649079883,
+        "mean_order_to_delivery_minutes": 63.58306424986337,
+        "p95_order_to_delivery_minutes": 114.37286248153018,
+        "completed_orders": 30,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7266666666666667,
+        "empty_travel_miles": 216.0,
+        "policy_runtime_ms": 3.263376,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 4,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "a0fe13e1baa8e2489e2a3b2220ec0073b6cb27cd3bf9b1c18182402b689656e5",
+      "generated_orders": 34,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.13269138043389,
+        "p95_order_to_pickup_minutes": 73.40277649079883,
+        "mean_order_to_delivery_minutes": 63.58306424986337,
+        "p95_order_to_delivery_minutes": 114.37286248153018,
+        "completed_orders": 30,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7266666666666667,
+        "empty_travel_miles": 216.0,
+        "policy_runtime_ms": 3.249877,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 4,
+      "policy": "optimal_matching",
+      "input_sha256": "a0fe13e1baa8e2489e2a3b2220ec0073b6cb27cd3bf9b1c18182402b689656e5",
+      "generated_orders": 34,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.13269138043389,
+        "p95_order_to_pickup_minutes": 73.40277649079883,
+        "mean_order_to_delivery_minutes": 63.58306424986337,
+        "p95_order_to_delivery_minutes": 114.37286248153018,
+        "completed_orders": 30,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7266666666666667,
+        "empty_travel_miles": 216.0,
+        "policy_runtime_ms": 3.308042,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 5,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "dcb5de8851dc89f3be1f4b4f17acf79a5ad8e5a26f826a14f3f22861d435d909",
+      "generated_orders": 18,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 18.235643807310584,
+        "p95_order_to_pickup_minutes": 37.43001575058756,
+        "mean_order_to_delivery_minutes": 46.090704764712754,
+        "p95_order_to_delivery_minutes": 97.43001575058756,
+        "completed_orders": 17,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.32208333333333333,
+        "empty_travel_miles": 74.0,
+        "policy_runtime_ms": 2.641582,
+        "policy_calls": 18
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 5,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "dcb5de8851dc89f3be1f4b4f17acf79a5ad8e5a26f826a14f3f22861d435d909",
+      "generated_orders": 18,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 18.235643807310584,
+        "p95_order_to_pickup_minutes": 37.43001575058756,
+        "mean_order_to_delivery_minutes": 46.090704764712754,
+        "p95_order_to_delivery_minutes": 97.43001575058756,
+        "completed_orders": 17,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.32208333333333333,
+        "empty_travel_miles": 74.0,
+        "policy_runtime_ms": 2.652459,
+        "policy_calls": 18
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 5,
+      "policy": "optimal_matching",
+      "input_sha256": "dcb5de8851dc89f3be1f4b4f17acf79a5ad8e5a26f826a14f3f22861d435d909",
+      "generated_orders": 18,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 18.235643807310584,
+        "p95_order_to_pickup_minutes": 37.43001575058756,
+        "mean_order_to_delivery_minutes": 46.090704764712754,
+        "p95_order_to_delivery_minutes": 97.43001575058756,
+        "completed_orders": 17,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.32208333333333333,
+        "empty_travel_miles": 74.0,
+        "policy_runtime_ms": 2.681249,
+        "policy_calls": 18
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 6,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "ab19032e43577466676b32dbaf4316ce5e4818fc8db931ca3ad694d842232393",
+      "generated_orders": 25,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.464602825547164,
+        "p95_order_to_pickup_minutes": 44.56708033004077,
+        "mean_order_to_delivery_minutes": 53.131269492213825,
+        "p95_order_to_delivery_minutes": 81.60714718159,
+        "completed_orders": 24,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.5129166666666667,
+        "empty_travel_miles": 133.0,
+        "policy_runtime_ms": 3.070832,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 6,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "ab19032e43577466676b32dbaf4316ce5e4818fc8db931ca3ad694d842232393",
+      "generated_orders": 25,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.464602825547164,
+        "p95_order_to_pickup_minutes": 44.56708033004077,
+        "mean_order_to_delivery_minutes": 53.131269492213825,
+        "p95_order_to_delivery_minutes": 81.60714718159,
+        "completed_orders": 24,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.5129166666666667,
+        "empty_travel_miles": 133.0,
+        "policy_runtime_ms": 3.073957,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 6,
+      "policy": "optimal_matching",
+      "input_sha256": "ab19032e43577466676b32dbaf4316ce5e4818fc8db931ca3ad694d842232393",
+      "generated_orders": 25,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.464602825547164,
+        "p95_order_to_pickup_minutes": 44.56708033004077,
+        "mean_order_to_delivery_minutes": 53.131269492213825,
+        "p95_order_to_delivery_minutes": 81.60714718159,
+        "completed_orders": 24,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.5129166666666667,
+        "empty_travel_miles": 133.0,
+        "policy_runtime_ms": 3.10516,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 7,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "7390f0da803ba2760404ba2b18b2143e82dafcd879a8a469ab814796159aebc8",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.77986534159906,
+        "p95_order_to_pickup_minutes": 52.61932543103148,
+        "mean_order_to_delivery_minutes": 54.584945990460795,
+        "p95_order_to_delivery_minutes": 109.4032053740763,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.44583333333333336,
+        "empty_travel_miles": 122.0,
+        "policy_runtime_ms": 2.825587,
+        "policy_calls": 20
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 7,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "7390f0da803ba2760404ba2b18b2143e82dafcd879a8a469ab814796159aebc8",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.77986534159906,
+        "p95_order_to_pickup_minutes": 52.61932543103148,
+        "mean_order_to_delivery_minutes": 54.584945990460795,
+        "p95_order_to_delivery_minutes": 109.4032053740763,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.44583333333333336,
+        "empty_travel_miles": 122.0,
+        "policy_runtime_ms": 2.893752,
+        "policy_calls": 20
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 7,
+      "policy": "optimal_matching",
+      "input_sha256": "7390f0da803ba2760404ba2b18b2143e82dafcd879a8a469ab814796159aebc8",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.179865341599058,
+        "p95_order_to_pickup_minutes": 46.48333301322617,
+        "mean_order_to_delivery_minutes": 52.900735464145,
+        "p95_order_to_delivery_minutes": 109.4032053740763,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.4325,
+        "empty_travel_miles": 114.0,
+        "policy_runtime_ms": 2.987543,
+        "policy_calls": 20
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 8,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "cd62cf9728a6c2b04de46aab12cfa83ee94d318a37518d32ead31fc2d36feb04",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 27.528999041372757,
+        "p95_order_to_pickup_minutes": 54.789072931985636,
+        "mean_order_to_delivery_minutes": 53.08402405814438,
+        "p95_order_to_delivery_minutes": 86.78907293198563,
+        "completed_orders": 26,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.5629166666666666,
+        "empty_travel_miles": 158.0,
+        "policy_runtime_ms": 3.266373,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 8,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "cd62cf9728a6c2b04de46aab12cfa83ee94d318a37518d32ead31fc2d36feb04",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 27.528999041372757,
+        "p95_order_to_pickup_minutes": 54.789072931985636,
+        "mean_order_to_delivery_minutes": 53.08402405814438,
+        "p95_order_to_delivery_minutes": 86.78907293198563,
+        "completed_orders": 26,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.5629166666666666,
+        "empty_travel_miles": 158.0,
+        "policy_runtime_ms": 3.161916,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 8,
+      "policy": "optimal_matching",
+      "input_sha256": "cd62cf9728a6c2b04de46aab12cfa83ee94d318a37518d32ead31fc2d36feb04",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 27.528999041372757,
+        "p95_order_to_pickup_minutes": 54.789072931985636,
+        "mean_order_to_delivery_minutes": 53.08402405814438,
+        "p95_order_to_delivery_minutes": 86.78907293198563,
+        "completed_orders": 26,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.5629166666666666,
+        "empty_travel_miles": 158.0,
+        "policy_runtime_ms": 3.287334,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 9,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "029913d20b26a1f6674ccd57be7d12df2ca0ec6216bc739f6a0d6dc8d59acf84",
+      "generated_orders": 24,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 25.50643122006476,
+        "p95_order_to_pickup_minutes": 44.92231411698083,
+        "mean_order_to_delivery_minutes": 53.71774142146273,
+        "p95_order_to_delivery_minutes": 76.13293061671331,
+        "completed_orders": 21,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.495,
+        "empty_travel_miles": 153.0,
+        "policy_runtime_ms": 2.837333,
+        "policy_calls": 22
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 9,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "029913d20b26a1f6674ccd57be7d12df2ca0ec6216bc739f6a0d6dc8d59acf84",
+      "generated_orders": 24,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.87006758370111,
+        "p95_order_to_pickup_minutes": 48.82179828270404,
+        "mean_order_to_delivery_minutes": 52.68177646749662,
+        "p95_order_to_delivery_minutes": 72.74803184105491,
+        "completed_orders": 20,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.4841666666666667,
+        "empty_travel_miles": 155.0,
+        "policy_runtime_ms": 6.86029,
+        "policy_calls": 21
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 9,
+      "policy": "optimal_matching",
+      "input_sha256": "029913d20b26a1f6674ccd57be7d12df2ca0ec6216bc739f6a0d6dc8d59acf84",
+      "generated_orders": 24,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.87006758370111,
+        "p95_order_to_pickup_minutes": 48.82179828270404,
+        "mean_order_to_delivery_minutes": 52.68177646749662,
+        "p95_order_to_delivery_minutes": 72.74803184105491,
+        "completed_orders": 20,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.4841666666666667,
+        "empty_travel_miles": 155.0,
+        "policy_runtime_ms": 2.862126,
+        "policy_calls": 21
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 10,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "05a9634ecaf6430750533959860b99f2dfc0533907247f3f8fa55dad3c4c66ff",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 17.073141643366135,
+        "p95_order_to_pickup_minutes": 34.4015930419302,
+        "mean_order_to_delivery_minutes": 42.60302795693079,
+        "p95_order_to_delivery_minutes": 82.80413607493627,
+        "completed_orders": 18,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.38375,
+        "empty_travel_miles": 86.0,
+        "policy_runtime_ms": 2.498585,
+        "policy_calls": 19
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 10,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "05a9634ecaf6430750533959860b99f2dfc0533907247f3f8fa55dad3c4c66ff",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 15.867024910101179,
+        "p95_order_to_pickup_minutes": 30.804136074936267,
+        "mean_order_to_delivery_minutes": 42.08368914481588,
+        "p95_order_to_delivery_minutes": 82.80413607493627,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.38208333333333333,
+        "empty_travel_miles": 86.0,
+        "policy_runtime_ms": 2.572747,
+        "policy_calls": 19
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 10,
+      "policy": "optimal_matching",
+      "input_sha256": "05a9634ecaf6430750533959860b99f2dfc0533907247f3f8fa55dad3c4c66ff",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 17.073141643366135,
+        "p95_order_to_pickup_minutes": 34.4015930419302,
+        "mean_order_to_delivery_minutes": 42.60302795693079,
+        "p95_order_to_delivery_minutes": 82.80413607493627,
+        "completed_orders": 18,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.38375,
+        "empty_travel_miles": 86.0,
+        "policy_runtime_ms": 2.53904,
+        "policy_calls": 19
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 11,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "10292bcd19db7b1039f8d28ad4e9dff9b1d114166765210c1b950bda2f4b283c",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.414090382264934,
+        "p95_order_to_pickup_minutes": 67.55806346239234,
+        "mean_order_to_delivery_minutes": 49.14972038776004,
+        "p95_order_to_delivery_minutes": 77.75049098181984,
+        "completed_orders": 22,
+        "unfinished_orders": 5,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.47875,
+        "empty_travel_miles": 116.0,
+        "policy_runtime_ms": 3.093582,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 11,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "10292bcd19db7b1039f8d28ad4e9dff9b1d114166765210c1b950bda2f4b283c",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.414090382264934,
+        "p95_order_to_pickup_minutes": 67.55806346239234,
+        "mean_order_to_delivery_minutes": 49.14972038776004,
+        "p95_order_to_delivery_minutes": 77.75049098181984,
+        "completed_orders": 22,
+        "unfinished_orders": 5,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.47875,
+        "empty_travel_miles": 116.0,
+        "policy_runtime_ms": 3.093249,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 11,
+      "policy": "optimal_matching",
+      "input_sha256": "10292bcd19db7b1039f8d28ad4e9dff9b1d114166765210c1b950bda2f4b283c",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.414090382264934,
+        "p95_order_to_pickup_minutes": 67.55806346239234,
+        "mean_order_to_delivery_minutes": 49.14972038776004,
+        "p95_order_to_delivery_minutes": 77.75049098181984,
+        "completed_orders": 22,
+        "unfinished_orders": 5,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.47875,
+        "empty_travel_miles": 116.0,
+        "policy_runtime_ms": 3.164168,
+        "policy_calls": 23
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 12,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "0dc83df1d4dc93cfbd9fd6aa01f9fd46d67b1d67655099dc670e8c9389ce1043",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 18.952833581444075,
+        "p95_order_to_pickup_minutes": 33.969667051550346,
+        "mean_order_to_delivery_minutes": 45.5131792559249,
+        "p95_order_to_delivery_minutes": 73.3815710317628,
+        "completed_orders": 23,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.46375,
+        "empty_travel_miles": 128.0,
+        "policy_runtime_ms": 3.030583,
+        "policy_calls": 24
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 12,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "0dc83df1d4dc93cfbd9fd6aa01f9fd46d67b1d67655099dc670e8c9389ce1043",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 18.952833581444075,
+        "p95_order_to_pickup_minutes": 33.969667051550346,
+        "mean_order_to_delivery_minutes": 45.5131792559249,
+        "p95_order_to_delivery_minutes": 73.3815710317628,
+        "completed_orders": 23,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.46375,
+        "empty_travel_miles": 128.0,
+        "policy_runtime_ms": 3.07046,
+        "policy_calls": 24
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 12,
+      "policy": "optimal_matching",
+      "input_sha256": "0dc83df1d4dc93cfbd9fd6aa01f9fd46d67b1d67655099dc670e8c9389ce1043",
+      "generated_orders": 27,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 18.952833581444075,
+        "p95_order_to_pickup_minutes": 33.969667051550346,
+        "mean_order_to_delivery_minutes": 45.5131792559249,
+        "p95_order_to_delivery_minutes": 73.3815710317628,
+        "completed_orders": 23,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.46375,
+        "empty_travel_miles": 128.0,
+        "policy_runtime_ms": 3.103292,
+        "policy_calls": 24
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 13,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "10678510b783456c91ff68b49a7b099b9593b658ffb54ef06693b81538a48149",
+      "generated_orders": 26,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 28.453401886879302,
+        "p95_order_to_pickup_minutes": 52.36673259280863,
+        "mean_order_to_delivery_minutes": 51.8134018868793,
+        "p95_order_to_delivery_minutes": 80.36673259280863,
+        "completed_orders": 25,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.49375,
+        "empty_travel_miles": 156.0,
+        "policy_runtime_ms": 3.132792,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 13,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "10678510b783456c91ff68b49a7b099b9593b658ffb54ef06693b81538a48149",
+      "generated_orders": 26,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 28.453401886879302,
+        "p95_order_to_pickup_minutes": 52.36673259280863,
+        "mean_order_to_delivery_minutes": 51.8134018868793,
+        "p95_order_to_delivery_minutes": 80.36673259280863,
+        "completed_orders": 25,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.49375,
+        "empty_travel_miles": 156.0,
+        "policy_runtime_ms": 3.164668,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 13,
+      "policy": "optimal_matching",
+      "input_sha256": "10678510b783456c91ff68b49a7b099b9593b658ffb54ef06693b81538a48149",
+      "generated_orders": 26,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 28.453401886879302,
+        "p95_order_to_pickup_minutes": 52.36673259280863,
+        "mean_order_to_delivery_minutes": 51.8134018868793,
+        "p95_order_to_delivery_minutes": 80.36673259280863,
+        "completed_orders": 25,
+        "unfinished_orders": 1,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.49375,
+        "empty_travel_miles": 156.0,
+        "policy_runtime_ms": 3.154453,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 14,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "e4db98a88b215a2ee3b7426fc1e3bfe39ce32bae6d3e701f554e60d133ad5625",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 13.202598677413146,
+        "p95_order_to_pickup_minutes": 28.09625430879892,
+        "mean_order_to_delivery_minutes": 44.17289727966047,
+        "p95_order_to_delivery_minutes": 108.25588205297987,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.3575,
+        "empty_travel_miles": 66.0,
+        "policy_runtime_ms": 2.715459,
+        "policy_calls": 21
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 14,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "e4db98a88b215a2ee3b7426fc1e3bfe39ce32bae6d3e701f554e60d133ad5625",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 13.202598677413146,
+        "p95_order_to_pickup_minutes": 28.09625430879892,
+        "mean_order_to_delivery_minutes": 44.17289727966047,
+        "p95_order_to_delivery_minutes": 108.25588205297987,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.3575,
+        "empty_travel_miles": 66.0,
+        "policy_runtime_ms": 2.710961,
+        "policy_calls": 21
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 14,
+      "policy": "optimal_matching",
+      "input_sha256": "e4db98a88b215a2ee3b7426fc1e3bfe39ce32bae6d3e701f554e60d133ad5625",
+      "generated_orders": 22,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 13.202598677413146,
+        "p95_order_to_pickup_minutes": 28.09625430879892,
+        "mean_order_to_delivery_minutes": 44.17289727966047,
+        "p95_order_to_delivery_minutes": 108.25588205297987,
+        "completed_orders": 19,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.3575,
+        "empty_travel_miles": 66.0,
+        "policy_runtime_ms": 2.832253,
+        "policy_calls": 21
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 15,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "853cd89f208c6e6c5549b86964c207df5fa2b5171b92739b484bc7880a28d611",
+      "generated_orders": 25,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.500078933769895,
+        "p95_order_to_pickup_minutes": 62.98758302243152,
+        "mean_order_to_delivery_minutes": 52.756819728363176,
+        "p95_order_to_delivery_minutes": 98.98758302243152,
+        "completed_orders": 23,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.46208333333333335,
+        "empty_travel_miles": 112.0,
+        "policy_runtime_ms": 3.365205,
+        "policy_calls": 24
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 15,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "853cd89f208c6e6c5549b86964c207df5fa2b5171b92739b484bc7880a28d611",
+      "generated_orders": 25,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.500078933769895,
+        "p95_order_to_pickup_minutes": 62.98758302243152,
+        "mean_order_to_delivery_minutes": 52.756819728363176,
+        "p95_order_to_delivery_minutes": 98.98758302243152,
+        "completed_orders": 23,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.46208333333333335,
+        "empty_travel_miles": 112.0,
+        "policy_runtime_ms": 3.460502,
+        "policy_calls": 24
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 15,
+      "policy": "optimal_matching",
+      "input_sha256": "853cd89f208c6e6c5549b86964c207df5fa2b5171b92739b484bc7880a28d611",
+      "generated_orders": 25,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 23.500078933769895,
+        "p95_order_to_pickup_minutes": 62.98758302243152,
+        "mean_order_to_delivery_minutes": 52.756819728363176,
+        "p95_order_to_delivery_minutes": 98.98758302243152,
+        "completed_orders": 23,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.46208333333333335,
+        "empty_travel_miles": 112.0,
+        "policy_runtime_ms": 3.394962,
+        "policy_calls": 24
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 16,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "ef8815225fe3afe4b17f70869c79a978d8ba06b32a99b430a7f4c92ae52ff18d",
+      "generated_orders": 21,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.325564458026538,
+        "p95_order_to_pickup_minutes": 61.961295319115834,
+        "mean_order_to_delivery_minutes": 52.234690521299356,
+        "p95_order_to_delivery_minutes": 90.41290668694526,
+        "completed_orders": 18,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.40458333333333335,
+        "empty_travel_miles": 109.0,
+        "policy_runtime_ms": 2.878249,
+        "policy_calls": 18
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 16,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "ef8815225fe3afe4b17f70869c79a978d8ba06b32a99b430a7f4c92ae52ff18d",
+      "generated_orders": 21,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.325564458026538,
+        "p95_order_to_pickup_minutes": 61.961295319115834,
+        "mean_order_to_delivery_minutes": 52.234690521299356,
+        "p95_order_to_delivery_minutes": 90.41290668694526,
+        "completed_orders": 18,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.40458333333333335,
+        "empty_travel_miles": 109.0,
+        "policy_runtime_ms": 2.836416,
+        "policy_calls": 18
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 16,
+      "policy": "optimal_matching",
+      "input_sha256": "ef8815225fe3afe4b17f70869c79a978d8ba06b32a99b430a7f4c92ae52ff18d",
+      "generated_orders": 21,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 24.325564458026538,
+        "p95_order_to_pickup_minutes": 61.961295319115834,
+        "mean_order_to_delivery_minutes": 52.234690521299356,
+        "p95_order_to_delivery_minutes": 90.41290668694526,
+        "completed_orders": 18,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.40458333333333335,
+        "empty_travel_miles": 109.0,
+        "policy_runtime_ms": 2.987292,
+        "policy_calls": 18
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 17,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "24847e6cf78c0d78db715c128c841cce5d3e2dca5a06bba33a8f1ad03df89a8a",
+      "generated_orders": 19,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.611002790723308,
+        "p95_order_to_pickup_minutes": 50.95512471347226,
+        "mean_order_to_delivery_minutes": 51.24258173809173,
+        "p95_order_to_delivery_minutes": 86.95512471347226,
+        "completed_orders": 19,
+        "unfinished_orders": 0,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.38666666666666666,
+        "empty_travel_miles": 96.0,
+        "policy_runtime_ms": 2.148919,
+        "policy_calls": 17
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 17,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "24847e6cf78c0d78db715c128c841cce5d3e2dca5a06bba33a8f1ad03df89a8a",
+      "generated_orders": 19,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.611002790723308,
+        "p95_order_to_pickup_minutes": 50.95512471347226,
+        "mean_order_to_delivery_minutes": 51.24258173809173,
+        "p95_order_to_delivery_minutes": 86.95512471347226,
+        "completed_orders": 19,
+        "unfinished_orders": 0,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.38666666666666666,
+        "empty_travel_miles": 96.0,
+        "policy_runtime_ms": 2.146541,
+        "policy_calls": 17
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 17,
+      "policy": "optimal_matching",
+      "input_sha256": "24847e6cf78c0d78db715c128c841cce5d3e2dca5a06bba33a8f1ad03df89a8a",
+      "generated_orders": 19,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.611002790723308,
+        "p95_order_to_pickup_minutes": 50.95512471347226,
+        "mean_order_to_delivery_minutes": 51.24258173809173,
+        "p95_order_to_delivery_minutes": 86.95512471347226,
+        "completed_orders": 19,
+        "unfinished_orders": 0,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.38666666666666666,
+        "empty_travel_miles": 96.0,
+        "policy_runtime_ms": 2.200624,
+        "policy_calls": 17
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 18,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "7316ea6df62901a80fac4ca4432fab919adf3e2c2a5247045f9f09f739f8c558",
+      "generated_orders": 28,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.25051976239837,
+        "p95_order_to_pickup_minutes": 48.810870580961364,
+        "mean_order_to_delivery_minutes": 47.28600234502131,
+        "p95_order_to_delivery_minutes": 70.5035153230736,
+        "completed_orders": 26,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.525,
+        "empty_travel_miles": 139.0,
+        "policy_runtime_ms": 2.838252,
+        "policy_calls": 25
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 18,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "7316ea6df62901a80fac4ca4432fab919adf3e2c2a5247045f9f09f739f8c558",
+      "generated_orders": 28,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.25051976239837,
+        "p95_order_to_pickup_minutes": 49.03235107690139,
+        "mean_order_to_delivery_minutes": 47.28600234502131,
+        "p95_order_to_delivery_minutes": 73.03235107690139,
+        "completed_orders": 26,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.525,
+        "empty_travel_miles": 139.0,
+        "policy_runtime_ms": 2.953455,
+        "policy_calls": 25
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 18,
+      "policy": "optimal_matching",
+      "input_sha256": "7316ea6df62901a80fac4ca4432fab919adf3e2c2a5247045f9f09f739f8c558",
+      "generated_orders": 28,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 22.25051976239837,
+        "p95_order_to_pickup_minutes": 49.03235107690139,
+        "mean_order_to_delivery_minutes": 47.28600234502131,
+        "p95_order_to_delivery_minutes": 73.03235107690139,
+        "completed_orders": 26,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.525,
+        "empty_travel_miles": 139.0,
+        "policy_runtime_ms": 2.954668,
+        "policy_calls": 25
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 19,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "0e5086cf6d02fe60181c8313dd508a8181f7b5f0f7bcbf112347e4ee518734d8",
+      "generated_orders": 29,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 21.570112243460965,
+        "p95_order_to_pickup_minutes": 49.591778666327514,
+        "mean_order_to_delivery_minutes": 50.53562948484028,
+        "p95_order_to_delivery_minutes": 88.1232612684687,
+        "completed_orders": 29,
+        "unfinished_orders": 0,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.5766666666666667,
+        "empty_travel_miles": 136.0,
+        "policy_runtime_ms": 3.406623,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 19,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "0e5086cf6d02fe60181c8313dd508a8181f7b5f0f7bcbf112347e4ee518734d8",
+      "generated_orders": 29,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 21.570112243460965,
+        "p95_order_to_pickup_minutes": 49.591778666327514,
+        "mean_order_to_delivery_minutes": 50.53562948484028,
+        "p95_order_to_delivery_minutes": 88.1232612684687,
+        "completed_orders": 29,
+        "unfinished_orders": 0,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.5766666666666667,
+        "empty_travel_miles": 136.0,
+        "policy_runtime_ms": 3.231337,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "low",
+      "seed": 19,
+      "policy": "optimal_matching",
+      "input_sha256": "0e5086cf6d02fe60181c8313dd508a8181f7b5f0f7bcbf112347e4ee518734d8",
+      "generated_orders": 29,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 21.570112243460965,
+        "p95_order_to_pickup_minutes": 49.591778666327514,
+        "mean_order_to_delivery_minutes": 50.53562948484028,
+        "p95_order_to_delivery_minutes": 88.1232612684687,
+        "completed_orders": 29,
+        "unfinished_orders": 0,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.5766666666666667,
+        "empty_travel_miles": 136.0,
+        "policy_runtime_ms": 3.384746,
+        "policy_calls": 26
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 0,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "b14e014723ec7d3f3b02299bab8c1c281ac1227b500a276ad8f44896a5019739",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 37.74817310005839,
+        "p95_order_to_pickup_minutes": 70.02847630085995,
+        "mean_order_to_delivery_minutes": 58.923374378562755,
+        "p95_order_to_delivery_minutes": 106.2955001642417,
+        "completed_orders": 38,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8208333333333333,
+        "empty_travel_miles": 278.0,
+        "policy_runtime_ms": 4.527375,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 0,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "b14e014723ec7d3f3b02299bab8c1c281ac1227b500a276ad8f44896a5019739",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 32.44819677694222,
+        "p95_order_to_pickup_minutes": 66.30607537690861,
+        "mean_order_to_delivery_minutes": 53.371730104690435,
+        "p95_order_to_delivery_minutes": 97.52008673366896,
+        "completed_orders": 37,
+        "unfinished_orders": 8,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8020833333333334,
+        "empty_travel_miles": 256.0,
+        "policy_runtime_ms": 4.402375,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 0,
+      "policy": "optimal_matching",
+      "input_sha256": "b14e014723ec7d3f3b02299bab8c1c281ac1227b500a276ad8f44896a5019739",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 32.44819677694222,
+        "p95_order_to_pickup_minutes": 66.30607537690861,
+        "mean_order_to_delivery_minutes": 53.371730104690435,
+        "p95_order_to_delivery_minutes": 97.52008673366896,
+        "completed_orders": 37,
+        "unfinished_orders": 8,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8020833333333334,
+        "empty_travel_miles": 256.0,
+        "policy_runtime_ms": 4.301501,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 1,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "6dd6663e0babff95b1e07ff5656cb5eb4b8c6b2a4f161394f333d049cb46e8c0",
+      "generated_orders": 48,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 61.116024905208086,
+        "p95_order_to_pickup_minutes": 92.03241837683521,
+        "mean_order_to_delivery_minutes": 85.37647435410362,
+        "p95_order_to_delivery_minutes": 120.70815708259755,
+        "completed_orders": 37,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9183333333333333,
+        "empty_travel_miles": 306.0,
+        "policy_runtime_ms": 3.537706,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 1,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "6dd6663e0babff95b1e07ff5656cb5eb4b8c6b2a4f161394f333d049cb46e8c0",
+      "generated_orders": 48,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 61.116024905208086,
+        "p95_order_to_pickup_minutes": 92.03241837683521,
+        "mean_order_to_delivery_minutes": 85.37647435410362,
+        "p95_order_to_delivery_minutes": 120.70815708259755,
+        "completed_orders": 37,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9183333333333333,
+        "empty_travel_miles": 306.0,
+        "policy_runtime_ms": 3.640583,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 1,
+      "policy": "optimal_matching",
+      "input_sha256": "6dd6663e0babff95b1e07ff5656cb5eb4b8c6b2a4f161394f333d049cb46e8c0",
+      "generated_orders": 48,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 59.39260557661003,
+        "p95_order_to_pickup_minutes": 87.45583243268766,
+        "mean_order_to_delivery_minutes": 82.9440419216712,
+        "p95_order_to_delivery_minutes": 120.70815708259755,
+        "completed_orders": 37,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.9170833333333334,
+        "empty_travel_miles": 294.0,
+        "policy_runtime_ms": 3.787291,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 2,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "c1dd9ad4991348ccadeecc2d930e3389609940884cb1f841d384ae3ff79f6e82",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.03825184580252,
+        "p95_order_to_pickup_minutes": 81.54954456198311,
+        "mean_order_to_delivery_minutes": 56.70442386371191,
+        "p95_order_to_delivery_minutes": 108.3300388233738,
+        "completed_orders": 32,
+        "unfinished_orders": 10,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7029166666666666,
+        "empty_travel_miles": 217.0,
+        "policy_runtime_ms": 4.251831,
+        "policy_calls": 32
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 2,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "c1dd9ad4991348ccadeecc2d930e3389609940884cb1f841d384ae3ff79f6e82",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.03825184580252,
+        "p95_order_to_pickup_minutes": 81.54954456198311,
+        "mean_order_to_delivery_minutes": 56.70442386371191,
+        "p95_order_to_delivery_minutes": 108.3300388233738,
+        "completed_orders": 32,
+        "unfinished_orders": 10,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7029166666666666,
+        "empty_travel_miles": 217.0,
+        "policy_runtime_ms": 4.119457,
+        "policy_calls": 32
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 2,
+      "policy": "optimal_matching",
+      "input_sha256": "c1dd9ad4991348ccadeecc2d930e3389609940884cb1f841d384ae3ff79f6e82",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.03825184580252,
+        "p95_order_to_pickup_minutes": 81.54954456198311,
+        "mean_order_to_delivery_minutes": 56.70442386371191,
+        "p95_order_to_delivery_minutes": 108.3300388233738,
+        "completed_orders": 32,
+        "unfinished_orders": 10,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7029166666666666,
+        "empty_travel_miles": 217.0,
+        "policy_runtime_ms": 4.166997,
+        "policy_calls": 32
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 3,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "5237ee3f31ca05e3c39ad9e7fcead458313f3949e05345d5e48d2f32867980d7",
+      "generated_orders": 38,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 35.813588811605165,
+        "p95_order_to_pickup_minutes": 82.81440553534355,
+        "mean_order_to_delivery_minutes": 65.37463243063209,
+        "p95_order_to_delivery_minutes": 111.34974461122312,
+        "completed_orders": 32,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.7466666666666667,
+        "empty_travel_miles": 205.0,
+        "policy_runtime_ms": 7.784956,
+        "policy_calls": 33
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 3,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "5237ee3f31ca05e3c39ad9e7fcead458313f3949e05345d5e48d2f32867980d7",
+      "generated_orders": 38,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 35.11434381500581,
+        "p95_order_to_pickup_minutes": 75.81440553534355,
+        "mean_order_to_delivery_minutes": 64.40588243063209,
+        "p95_order_to_delivery_minutes": 104.5551846244972,
+        "completed_orders": 32,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.755,
+        "empty_travel_miles": 213.0,
+        "policy_runtime_ms": 3.95921,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 3,
+      "policy": "optimal_matching",
+      "input_sha256": "5237ee3f31ca05e3c39ad9e7fcead458313f3949e05345d5e48d2f32867980d7",
+      "generated_orders": 38,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 35.11434381500581,
+        "p95_order_to_pickup_minutes": 75.81440553534355,
+        "mean_order_to_delivery_minutes": 64.40588243063209,
+        "p95_order_to_delivery_minutes": 104.5551846244972,
+        "completed_orders": 32,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.755,
+        "empty_travel_miles": 213.0,
+        "policy_runtime_ms": 4.136711,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 4,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "fd3e3a8d8ba40e792ac858bfbfe259916efdec1be3dadbf7ee4cb29ec216a136",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 103.35380030135642,
+        "p95_order_to_pickup_minutes": 171.23852775041712,
+        "mean_order_to_delivery_minutes": 128.49371425750812,
+        "p95_order_to_delivery_minutes": 214.14014524589163,
+        "completed_orders": 38,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9479166666666666,
+        "empty_travel_miles": 301.0,
+        "policy_runtime_ms": 4.165834,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 4,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "fd3e3a8d8ba40e792ac858bfbfe259916efdec1be3dadbf7ee4cb29ec216a136",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 102.8038003013564,
+        "p95_order_to_pickup_minutes": 175.8622969488553,
+        "mean_order_to_delivery_minutes": 126.5459681158617,
+        "p95_order_to_delivery_minutes": 196.70138824539941,
+        "completed_orders": 38,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9470833333333334,
+        "empty_travel_miles": 316.0,
+        "policy_runtime_ms": 4.219917,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 4,
+      "policy": "optimal_matching",
+      "input_sha256": "fd3e3a8d8ba40e792ac858bfbfe259916efdec1be3dadbf7ee4cb29ec216a136",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 103.35380030135642,
+        "p95_order_to_pickup_minutes": 171.23852775041712,
+        "mean_order_to_delivery_minutes": 128.49371425750812,
+        "p95_order_to_delivery_minutes": 214.14014524589163,
+        "completed_orders": 38,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9479166666666666,
+        "empty_travel_miles": 301.0,
+        "policy_runtime_ms": 4.307458,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 5,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "42a927fde454bd7552f8f611d2c704ed5b29f057433fec61bf249452c0fd3695",
+      "generated_orders": 36,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 26.28610499823897,
+        "p95_order_to_pickup_minutes": 57.46346472605569,
+        "mean_order_to_delivery_minutes": 56.10717375663292,
+        "p95_order_to_delivery_minutes": 98.21500787529378,
+        "completed_orders": 32,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7129166666666666,
+        "empty_travel_miles": 193.0,
+        "policy_runtime_ms": 3.84575,
+        "policy_calls": 33
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 5,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "42a927fde454bd7552f8f611d2c704ed5b29f057433fec61bf249452c0fd3695",
+      "generated_orders": 36,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 26.28610499823897,
+        "p95_order_to_pickup_minutes": 57.46346472605569,
+        "mean_order_to_delivery_minutes": 56.10717375663292,
+        "p95_order_to_delivery_minutes": 98.21500787529378,
+        "completed_orders": 32,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7129166666666666,
+        "empty_travel_miles": 193.0,
+        "policy_runtime_ms": 3.852122,
+        "policy_calls": 33
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 5,
+      "policy": "optimal_matching",
+      "input_sha256": "42a927fde454bd7552f8f611d2c704ed5b29f057433fec61bf249452c0fd3695",
+      "generated_orders": 36,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 26.28610499823897,
+        "p95_order_to_pickup_minutes": 57.46346472605569,
+        "mean_order_to_delivery_minutes": 56.10717375663292,
+        "p95_order_to_delivery_minutes": 98.21500787529378,
+        "completed_orders": 32,
+        "unfinished_orders": 4,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.7129166666666666,
+        "empty_travel_miles": 193.0,
+        "policy_runtime_ms": 3.973582,
+        "policy_calls": 33
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 6,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "988b589c8a9876e8fab02b812015793319bfcc5a7c75a09dc9b893a2ad654571",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 72.06879140202633,
+        "p95_order_to_pickup_minutes": 134.1639691196293,
+        "mean_order_to_delivery_minutes": 102.030266319079,
+        "p95_order_to_delivery_minutes": 166.1639691196293,
+        "completed_orders": 33,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8745833333333334,
+        "empty_travel_miles": 284.0,
+        "policy_runtime_ms": 3.842624,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 6,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "988b589c8a9876e8fab02b812015793319bfcc5a7c75a09dc9b893a2ad654571",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 72.06879140202633,
+        "p95_order_to_pickup_minutes": 134.1639691196293,
+        "mean_order_to_delivery_minutes": 102.030266319079,
+        "p95_order_to_delivery_minutes": 166.1639691196293,
+        "completed_orders": 33,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8745833333333334,
+        "empty_travel_miles": 284.0,
+        "policy_runtime_ms": 3.564376,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 6,
+      "policy": "optimal_matching",
+      "input_sha256": "988b589c8a9876e8fab02b812015793319bfcc5a7c75a09dc9b893a2ad654571",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 72.06879140202633,
+        "p95_order_to_pickup_minutes": 134.1639691196293,
+        "mean_order_to_delivery_minutes": 102.030266319079,
+        "p95_order_to_delivery_minutes": 166.1639691196293,
+        "completed_orders": 33,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8745833333333334,
+        "empty_travel_miles": 284.0,
+        "policy_runtime_ms": 3.705877,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 7,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "8be337d6629650fd8840afea327bbc77d9da81f02b750bc98de71d3cd9fecd29",
+      "generated_orders": 49,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 47.16643770355546,
+        "p95_order_to_pickup_minutes": 91.36878908821478,
+        "mean_order_to_delivery_minutes": 72.4748398036567,
+        "p95_order_to_delivery_minutes": 114.74166650661309,
+        "completed_orders": 34,
+        "unfinished_orders": 15,
+        "unfinished_by_status": {
+          "pending": 10,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.91,
+        "empty_travel_miles": 273.0,
+        "policy_runtime_ms": 4.318419,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 7,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "8be337d6629650fd8840afea327bbc77d9da81f02b750bc98de71d3cd9fecd29",
+      "generated_orders": 49,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 42.03579484332856,
+        "p95_order_to_pickup_minutes": 96.97693979336321,
+        "mean_order_to_delivery_minutes": 70.08373542124741,
+        "p95_order_to_delivery_minutes": 118.7820588215001,
+        "completed_orders": 36,
+        "unfinished_orders": 13,
+        "unfinished_by_status": {
+          "pending": 9,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.88875,
+        "empty_travel_miles": 261.0,
+        "policy_runtime_ms": 4.342664,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 7,
+      "policy": "optimal_matching",
+      "input_sha256": "8be337d6629650fd8840afea327bbc77d9da81f02b750bc98de71d3cd9fecd29",
+      "generated_orders": 49,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 42.44363006483258,
+        "p95_order_to_pickup_minutes": 90.97693979336321,
+        "mean_order_to_delivery_minutes": 67.87180978321551,
+        "p95_order_to_delivery_minutes": 118.7820588215001,
+        "completed_orders": 35,
+        "unfinished_orders": 14,
+        "unfinished_by_status": {
+          "pending": 9,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8975,
+        "empty_travel_miles": 260.0,
+        "policy_runtime_ms": 4.550998,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 8,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "3c45c242a90b93b771d8192d96829f3ea82dacd49ef83857bae3aae7ae4f47f2",
+      "generated_orders": 65,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 68.30377563572696,
+        "p95_order_to_pickup_minutes": 149.24173756193892,
+        "mean_order_to_delivery_minutes": 91.4365521017616,
+        "p95_order_to_delivery_minutes": 163.53194629672993,
+        "completed_orders": 41,
+        "unfinished_orders": 24,
+        "unfinished_by_status": {
+          "pending": 19,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.96125,
+        "empty_travel_miles": 305.0,
+        "policy_runtime_ms": 4.732325,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 8,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "3c45c242a90b93b771d8192d96829f3ea82dacd49ef83857bae3aae7ae4f47f2",
+      "generated_orders": 65,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 70.29831249598193,
+        "p95_order_to_pickup_minutes": 149.4166559399414,
+        "mean_order_to_delivery_minutes": 91.70484478468843,
+        "p95_order_to_delivery_minutes": 156.98905535762765,
+        "completed_orders": 41,
+        "unfinished_orders": 24,
+        "unfinished_by_status": {
+          "pending": 19,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9620833333333333,
+        "empty_travel_miles": 299.0,
+        "policy_runtime_ms": 4.700123,
+        "policy_calls": 42
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 8,
+      "policy": "optimal_matching",
+      "input_sha256": "3c45c242a90b93b771d8192d96829f3ea82dacd49ef83857bae3aae7ae4f47f2",
+      "generated_orders": 65,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 68.30377563572696,
+        "p95_order_to_pickup_minutes": 149.24173756193892,
+        "mean_order_to_delivery_minutes": 91.4365521017616,
+        "p95_order_to_delivery_minutes": 163.53194629672993,
+        "completed_orders": 41,
+        "unfinished_orders": 24,
+        "unfinished_by_status": {
+          "pending": 19,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.96125,
+        "empty_travel_miles": 303.0,
+        "policy_runtime_ms": 4.907084,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 9,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "992275a77994e4d1e859f3d7e7bcd73d1243f20e46c2b2c9996804ad869c56db",
+      "generated_orders": 43,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 66.62871118919625,
+        "p95_order_to_pickup_minutes": 119.16189560679209,
+        "mean_order_to_delivery_minutes": 93.18010475991382,
+        "p95_order_to_delivery_minutes": 167.1618956067921,
+        "completed_orders": 34,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 5,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8495833333333334,
+        "empty_travel_miles": 265.0,
+        "policy_runtime_ms": 3.903417,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 9,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "992275a77994e4d1e859f3d7e7bcd73d1243f20e46c2b2c9996804ad869c56db",
+      "generated_orders": 43,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 66.62871118919625,
+        "p95_order_to_pickup_minutes": 119.16189560679209,
+        "mean_order_to_delivery_minutes": 93.18010475991382,
+        "p95_order_to_delivery_minutes": 167.1618956067921,
+        "completed_orders": 34,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 5,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8495833333333334,
+        "empty_travel_miles": 265.0,
+        "policy_runtime_ms": 3.847167,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 9,
+      "policy": "optimal_matching",
+      "input_sha256": "992275a77994e4d1e859f3d7e7bcd73d1243f20e46c2b2c9996804ad869c56db",
+      "generated_orders": 43,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 66.62871118919625,
+        "p95_order_to_pickup_minutes": 119.16189560679209,
+        "mean_order_to_delivery_minutes": 93.18010475991382,
+        "p95_order_to_delivery_minutes": 167.1618956067921,
+        "completed_orders": 34,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 5,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8495833333333334,
+        "empty_travel_miles": 265.0,
+        "policy_runtime_ms": 3.888414,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 10,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "feb49d860b9689bf0cfa63c9e3033d50d070fa1b91656e16c9d0d0a4318fdb14",
+      "generated_orders": 39,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 28.950872422393502,
+        "p95_order_to_pickup_minutes": 64.8935092646231,
+        "mean_order_to_delivery_minutes": 57.58704024590638,
+        "p95_order_to_delivery_minutes": 111.4152054156884,
+        "completed_orders": 34,
+        "unfinished_orders": 5,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8116666666666666,
+        "empty_travel_miles": 236.0,
+        "policy_runtime_ms": 4.275211,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 10,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "feb49d860b9689bf0cfa63c9e3033d50d070fa1b91656e16c9d0d0a4318fdb14",
+      "generated_orders": 39,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 29.061983533504613,
+        "p95_order_to_pickup_minutes": 64.8935092646231,
+        "mean_order_to_delivery_minutes": 57.70468730472991,
+        "p95_order_to_delivery_minutes": 111.4152054156884,
+        "completed_orders": 34,
+        "unfinished_orders": 5,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8183333333333334,
+        "empty_travel_miles": 240.0,
+        "policy_runtime_ms": 4.185087,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 10,
+      "policy": "optimal_matching",
+      "input_sha256": "feb49d860b9689bf0cfa63c9e3033d50d070fa1b91656e16c9d0d0a4318fdb14",
+      "generated_orders": 39,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 29.061983533504613,
+        "p95_order_to_pickup_minutes": 64.8935092646231,
+        "mean_order_to_delivery_minutes": 57.70468730472991,
+        "p95_order_to_delivery_minutes": 111.4152054156884,
+        "completed_orders": 34,
+        "unfinished_orders": 5,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8183333333333334,
+        "empty_travel_miles": 240.0,
+        "policy_runtime_ms": 4.207122,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 11,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "8ebf5f956ce4991250a4b6200094b324da6d13b128a02be133f2e0735c4192b6",
+      "generated_orders": 51,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 82.26184295351185,
+        "p95_order_to_pickup_minutes": 159.003230628084,
+        "mean_order_to_delivery_minutes": 102.547191395379,
+        "p95_order_to_delivery_minutes": 180.55729250928917,
+        "completed_orders": 35,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8658333333333333,
+        "empty_travel_miles": 264.0,
+        "policy_runtime_ms": 4.524037,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 11,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "8ebf5f956ce4991250a4b6200094b324da6d13b128a02be133f2e0735c4192b6",
+      "generated_orders": 51,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 82.26184295351185,
+        "p95_order_to_pickup_minutes": 159.003230628084,
+        "mean_order_to_delivery_minutes": 102.547191395379,
+        "p95_order_to_delivery_minutes": 180.55729250928917,
+        "completed_orders": 35,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8658333333333333,
+        "empty_travel_miles": 264.0,
+        "policy_runtime_ms": 4.551544,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 11,
+      "policy": "optimal_matching",
+      "input_sha256": "8ebf5f956ce4991250a4b6200094b324da6d13b128a02be133f2e0735c4192b6",
+      "generated_orders": 51,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 81.36440705607595,
+        "p95_order_to_pickup_minutes": 156.55729250928917,
+        "mean_order_to_delivery_minutes": 102.547191395379,
+        "p95_order_to_delivery_minutes": 180.55729250928917,
+        "completed_orders": 35,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8670833333333333,
+        "empty_travel_miles": 256.0,
+        "policy_runtime_ms": 4.483167,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 12,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "b04b62f46074ea8b6e76d713eb65b668e7f1aa677ca85079a77009facc3abfb7",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 36.22157509675268,
+        "p95_order_to_pickup_minutes": 75.04715339055369,
+        "mean_order_to_delivery_minutes": 63.54542988775482,
+        "p95_order_to_delivery_minutes": 123.18526816439518,
+        "completed_orders": 39,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 4,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8583333333333333,
+        "empty_travel_miles": 261.0,
+        "policy_runtime_ms": 4.777663,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 12,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "b04b62f46074ea8b6e76d713eb65b668e7f1aa677ca85079a77009facc3abfb7",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 35.96716666354995,
+        "p95_order_to_pickup_minutes": 73.14203442068106,
+        "mean_order_to_delivery_minutes": 63.67363501595997,
+        "p95_order_to_delivery_minutes": 113.14203442068106,
+        "completed_orders": 39,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8666666666666667,
+        "empty_travel_miles": 261.0,
+        "policy_runtime_ms": 4.869836,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 12,
+      "policy": "optimal_matching",
+      "input_sha256": "b04b62f46074ea8b6e76d713eb65b668e7f1aa677ca85079a77009facc3abfb7",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 29.471575096752684,
+        "p95_order_to_pickup_minutes": 61.18526816439518,
+        "mean_order_to_delivery_minutes": 56.622352964677916,
+        "p95_order_to_delivery_minutes": 105.18526816439518,
+        "completed_orders": 39,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 1,
+          "assigned": 4,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8083333333333333,
+        "empty_travel_miles": 231.0,
+        "policy_runtime_ms": 4.802832,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 13,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "20bcab1308c9c4e0c202c8e20addd75387312e194a6fd1409e878a26d7161e5d",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 65.53932052195142,
+        "p95_order_to_pickup_minutes": 107.92912171190511,
+        "mean_order_to_delivery_minutes": 87.06578634335003,
+        "p95_order_to_delivery_minutes": 136.70772925142302,
+        "completed_orders": 40,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8645833333333334,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.431082,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 13,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "20bcab1308c9c4e0c202c8e20addd75387312e194a6fd1409e878a26d7161e5d",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 66.53932052195142,
+        "p95_order_to_pickup_minutes": 111.70772925142302,
+        "mean_order_to_delivery_minutes": 86.1986280364346,
+        "p95_order_to_delivery_minutes": 144.83512646218958,
+        "completed_orders": 39,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 12,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8645833333333334,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.45054,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 13,
+      "policy": "optimal_matching",
+      "input_sha256": "20bcab1308c9c4e0c202c8e20addd75387312e194a6fd1409e878a26d7161e5d",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 66.53932052195142,
+        "p95_order_to_pickup_minutes": 111.70772925142302,
+        "mean_order_to_delivery_minutes": 86.1986280364346,
+        "p95_order_to_delivery_minutes": 144.83512646218958,
+        "completed_orders": 39,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 12,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8645833333333334,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.508498,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 14,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "e7980d0f0449dc4c2c4af86bfdf5e8d336f577411c3b79235e484b8218664648",
+      "generated_orders": 43,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.80613400175403,
+        "p95_order_to_pickup_minutes": 98.27148392773182,
+        "mean_order_to_delivery_minutes": 62.262697409418706,
+        "p95_order_to_delivery_minutes": 128.59186054321435,
+        "completed_orders": 37,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 2,
+          "assigned": 0,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8354166666666667,
+        "empty_travel_miles": 219.0,
+        "policy_runtime_ms": 3.532958,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 14,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "e7980d0f0449dc4c2c4af86bfdf5e8d336f577411c3b79235e484b8218664648",
+      "generated_orders": 43,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 35.001569845177364,
+        "p95_order_to_pickup_minutes": 98.27148392773182,
+        "mean_order_to_delivery_minutes": 62.262697409418706,
+        "p95_order_to_delivery_minutes": 128.59186054321435,
+        "completed_orders": 37,
+        "unfinished_orders": 6,
+        "unfinished_by_status": {
+          "pending": 2,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8354166666666667,
+        "empty_travel_miles": 223.0,
+        "policy_runtime_ms": 3.533175,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 14,
+      "policy": "optimal_matching",
+      "input_sha256": "e7980d0f0449dc4c2c4af86bfdf5e8d336f577411c3b79235e484b8218664648",
+      "generated_orders": 43,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 31.75953047053048,
+        "p95_order_to_pickup_minutes": 94.98989090492637,
+        "mean_order_to_delivery_minutes": 57.48378261092369,
+        "p95_order_to_delivery_minutes": 125.59186054321435,
+        "completed_orders": 36,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 2,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.82375,
+        "empty_travel_miles": 228.0,
+        "policy_runtime_ms": 3.644916,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 15,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "dd44388b5643d530b56856fd77c46ce0df77b7023752960208e52d92510feb87",
+      "generated_orders": 47,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 56.2659063500852,
+        "p95_order_to_pickup_minutes": 90.34648873665387,
+        "mean_order_to_delivery_minutes": 84.51900240975364,
+        "p95_order_to_delivery_minutes": 138.34648873665387,
+        "completed_orders": 38,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.91,
+        "empty_travel_miles": 258.0,
+        "policy_runtime_ms": 4.459626,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 15,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "dd44388b5643d530b56856fd77c46ce0df77b7023752960208e52d92510feb87",
+      "generated_orders": 47,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 56.2659063500852,
+        "p95_order_to_pickup_minutes": 90.34648873665387,
+        "mean_order_to_delivery_minutes": 84.51900240975364,
+        "p95_order_to_delivery_minutes": 138.34648873665387,
+        "completed_orders": 38,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.91,
+        "empty_travel_miles": 258.0,
+        "policy_runtime_ms": 4.385501,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 15,
+      "policy": "optimal_matching",
+      "input_sha256": "dd44388b5643d530b56856fd77c46ce0df77b7023752960208e52d92510feb87",
+      "generated_orders": 47,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 56.2659063500852,
+        "p95_order_to_pickup_minutes": 90.34648873665387,
+        "mean_order_to_delivery_minutes": 84.51900240975364,
+        "p95_order_to_delivery_minutes": 138.34648873665387,
+        "completed_orders": 38,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.91,
+        "empty_travel_miles": 258.0,
+        "policy_runtime_ms": 4.627541,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 16,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "f70e18249c17ee15777eeadff19e73b709132922d5fb27ea700d8cf6bed41362",
+      "generated_orders": 46,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 64.56388575429821,
+        "p95_order_to_pickup_minutes": 121.30533623537849,
+        "mean_order_to_delivery_minutes": 89.88962724606198,
+        "p95_order_to_delivery_minutes": 140.20259577384826,
+        "completed_orders": 29,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 12,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8875,
+        "empty_travel_miles": 287.0,
+        "policy_runtime_ms": 3.916206,
+        "policy_calls": 31
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 16,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "f70e18249c17ee15777eeadff19e73b709132922d5fb27ea700d8cf6bed41362",
+      "generated_orders": 46,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 59.44267363308608,
+        "p95_order_to_pickup_minutes": 117.30533623537849,
+        "mean_order_to_delivery_minutes": 87.47404122261398,
+        "p95_order_to_delivery_minutes": 144.9754032413597,
+        "completed_orders": 31,
+        "unfinished_orders": 15,
+        "unfinished_by_status": {
+          "pending": 10,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8883333333333333,
+        "empty_travel_miles": 290.0,
+        "policy_runtime_ms": 3.833874,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 16,
+      "policy": "optimal_matching",
+      "input_sha256": "f70e18249c17ee15777eeadff19e73b709132922d5fb27ea700d8cf6bed41362",
+      "generated_orders": 46,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 64.77600696641942,
+        "p95_order_to_pickup_minutes": 124.30533623537849,
+        "mean_order_to_delivery_minutes": 89.57928241847577,
+        "p95_order_to_delivery_minutes": 144.9754032413597,
+        "completed_orders": 29,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 12,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8875,
+        "empty_travel_miles": 289.0,
+        "policy_runtime_ms": 3.999336,
+        "policy_calls": 32
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 17,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "2a5bb904d9ac858a51aeac0370389397841a2597e0c13d4c54a5ac5401d0c0bd",
+      "generated_orders": 40,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 34.038460482471706,
+        "p95_order_to_pickup_minutes": 61.47756235673613,
+        "mean_order_to_delivery_minutes": 61.25009596304067,
+        "p95_order_to_delivery_minutes": 94.54765265097109,
+        "completed_orders": 37,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.85125,
+        "empty_travel_miles": 242.0,
+        "policy_runtime_ms": 3.93175,
+        "policy_calls": 32
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 17,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "2a5bb904d9ac858a51aeac0370389397841a2597e0c13d4c54a5ac5401d0c0bd",
+      "generated_orders": 40,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 32.83846048247171,
+        "p95_order_to_pickup_minutes": 56.80744553110634,
+        "mean_order_to_delivery_minutes": 60.746928819576254,
+        "p95_order_to_delivery_minutes": 94.54765265097109,
+        "completed_orders": 38,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8425,
+        "empty_travel_miles": 236.0,
+        "policy_runtime_ms": 3.91604,
+        "policy_calls": 33
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 17,
+      "policy": "optimal_matching",
+      "input_sha256": "2a5bb904d9ac858a51aeac0370389397841a2597e0c13d4c54a5ac5401d0c0bd",
+      "generated_orders": 40,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 32.83846048247171,
+        "p95_order_to_pickup_minutes": 56.80744553110634,
+        "mean_order_to_delivery_minutes": 60.746928819576254,
+        "p95_order_to_delivery_minutes": 94.54765265097109,
+        "completed_orders": 38,
+        "unfinished_orders": 2,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 0,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8425,
+        "empty_travel_miles": 236.0,
+        "policy_runtime_ms": 4.087375,
+        "policy_calls": 33
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 18,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "b0fc6cc8789e49c2bdaed0e2c11439b1b9d137cdbb5add7107e0940f3d247923",
+      "generated_orders": 51,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 53.100887824059996,
+        "p95_order_to_pickup_minutes": 90.5161755384507,
+        "mean_order_to_delivery_minutes": 80.52187681802832,
+        "p95_order_to_delivery_minutes": 129.92459591592672,
+        "completed_orders": 40,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 6,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.93125,
+        "empty_travel_miles": 292.0,
+        "policy_runtime_ms": 4.314664,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 18,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "b0fc6cc8789e49c2bdaed0e2c11439b1b9d137cdbb5add7107e0940f3d247923",
+      "generated_orders": 51,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 52.928451760086496,
+        "p95_order_to_pickup_minutes": 93.2517576615368,
+        "mean_order_to_delivery_minutes": 79.41502733165008,
+        "p95_order_to_delivery_minutes": 129.2517576615368,
+        "completed_orders": 39,
+        "unfinished_orders": 12,
+        "unfinished_by_status": {
+          "pending": 7,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9329166666666666,
+        "empty_travel_miles": 298.0,
+        "policy_runtime_ms": 4.139295,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 18,
+      "policy": "optimal_matching",
+      "input_sha256": "b0fc6cc8789e49c2bdaed0e2c11439b1b9d137cdbb5add7107e0940f3d247923",
+      "generated_orders": 51,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 51.78823670369926,
+        "p95_order_to_pickup_minutes": 90.40543529048068,
+        "mean_order_to_delivery_minutes": 79.49687681802831,
+        "p95_order_to_delivery_minutes": 129.2517576615368,
+        "completed_orders": 40,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 7,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9304166666666667,
+        "empty_travel_miles": 286.0,
+        "policy_runtime_ms": 4.265039,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 19,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "29570d36e157d66b39825e59b02efc2e3f71d489acd60b1f1ea0fec2796dcbe2",
+      "generated_orders": 57,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 79.04447249953228,
+        "p95_order_to_pickup_minutes": 122.58452371405073,
+        "mean_order_to_delivery_minutes": 105.34945609358067,
+        "p95_order_to_delivery_minutes": 157.8643230738395,
+        "completed_orders": 39,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.94625,
+        "empty_travel_miles": 272.0,
+        "policy_runtime_ms": 4.535375,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 19,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "29570d36e157d66b39825e59b02efc2e3f71d489acd60b1f1ea0fec2796dcbe2",
+      "generated_orders": 57,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 79.04447249953228,
+        "p95_order_to_pickup_minutes": 122.58452371405073,
+        "mean_order_to_delivery_minutes": 105.34945609358067,
+        "p95_order_to_delivery_minutes": 157.8643230738395,
+        "completed_orders": 39,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.94625,
+        "empty_travel_miles": 272.0,
+        "policy_runtime_ms": 4.641749,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "medium",
+      "seed": 19,
+      "policy": "optimal_matching",
+      "input_sha256": "29570d36e157d66b39825e59b02efc2e3f71d489acd60b1f1ea0fec2796dcbe2",
+      "generated_orders": 57,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 69.8267393057934,
+        "p95_order_to_pickup_minutes": 107.95774979517972,
+        "mean_order_to_delivery_minutes": 94.99048173460632,
+        "p95_order_to_delivery_minutes": 150.79588933316376,
+        "completed_orders": 39,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 0,
+          "picked_up": 5
+        },
+        "driver_utilization": 0.9479166666666666,
+        "empty_travel_miles": 254.0,
+        "policy_runtime_ms": 4.497994,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 0,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "0c8d34b39cf6b516ed17ae9636e727484da011c3081d49f0121659421c11c7c6",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 59.048434085764406,
+        "p95_order_to_pickup_minutes": 101.44759920968471,
+        "mean_order_to_delivery_minutes": 79.81492559617207,
+        "p95_order_to_delivery_minutes": 129.2623503230646,
+        "completed_orders": 39,
+        "unfinished_orders": 15,
+        "unfinished_by_status": {
+          "pending": 10,
+          "assigned": 4,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8866666666666667,
+        "empty_travel_miles": 322.0,
+        "policy_runtime_ms": 4.651165,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 0,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "0c8d34b39cf6b516ed17ae9636e727484da011c3081d49f0121659421c11c7c6",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 75.03915257740205,
+        "p95_order_to_pickup_minutes": 128.22660121545857,
+        "mean_order_to_delivery_minutes": 93.7690157315229,
+        "p95_order_to_delivery_minutes": 146.2455890545282,
+        "completed_orders": 36,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8820833333333333,
+        "empty_travel_miles": 318.0,
+        "policy_runtime_ms": 4.074497,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 0,
+      "policy": "optimal_matching",
+      "input_sha256": "0c8d34b39cf6b516ed17ae9636e727484da011c3081d49f0121659421c11c7c6",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 75.03915257740205,
+        "p95_order_to_pickup_minutes": 128.22660121545857,
+        "mean_order_to_delivery_minutes": 93.7690157315229,
+        "p95_order_to_delivery_minutes": 146.2455890545282,
+        "completed_orders": 36,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8820833333333333,
+        "empty_travel_miles": 318.0,
+        "policy_runtime_ms": 4.210915,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 1,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "175852265145b44273adda4d6161e9cbba8000cc2a60fef35d72a9c6743f9101",
+      "generated_orders": 58,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 85.03338317716398,
+        "p95_order_to_pickup_minutes": 132.7640751498035,
+        "mean_order_to_delivery_minutes": 105.46554944637454,
+        "p95_order_to_delivery_minutes": 149.56968891849502,
+        "completed_orders": 37,
+        "unfinished_orders": 21,
+        "unfinished_by_status": {
+          "pending": 16,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.9279166666666666,
+        "empty_travel_miles": 302.0,
+        "policy_runtime_ms": 3.674333,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 1,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "175852265145b44273adda4d6161e9cbba8000cc2a60fef35d72a9c6743f9101",
+      "generated_orders": 58,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 84.39923683570056,
+        "p95_order_to_pickup_minutes": 131.85167573527428,
+        "mean_order_to_delivery_minutes": 105.24933323015833,
+        "p95_order_to_delivery_minutes": 159.44809771362907,
+        "completed_orders": 37,
+        "unfinished_orders": 21,
+        "unfinished_by_status": {
+          "pending": 16,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.9270833333333334,
+        "empty_travel_miles": 300.0,
+        "policy_runtime_ms": 3.60771,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 1,
+      "policy": "optimal_matching",
+      "input_sha256": "175852265145b44273adda4d6161e9cbba8000cc2a60fef35d72a9c6743f9101",
+      "generated_orders": 58,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 83.5975136852406,
+        "p95_order_to_pickup_minutes": 131.85167573527428,
+        "mean_order_to_delivery_minutes": 105.68299726575192,
+        "p95_order_to_delivery_minutes": 149.56968891849502,
+        "completed_orders": 38,
+        "unfinished_orders": 20,
+        "unfinished_by_status": {
+          "pending": 15,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9275,
+        "empty_travel_miles": 300.0,
+        "policy_runtime_ms": 3.643089,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 2,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "9f135630d492343c69cd321e8749668d60dea99a0bf915a64456c9e3b9ed49fc",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 47.52493712791522,
+        "p95_order_to_pickup_minutes": 96.72425946691237,
+        "mean_order_to_delivery_minutes": 70.11223515965915,
+        "p95_order_to_delivery_minutes": 141.28289042003462,
+        "completed_orders": 36,
+        "unfinished_orders": 19,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8025,
+        "empty_travel_miles": 257.0,
+        "policy_runtime_ms": 4.28413,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 2,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "9f135630d492343c69cd321e8749668d60dea99a0bf915a64456c9e3b9ed49fc",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 47.52493712791522,
+        "p95_order_to_pickup_minutes": 96.72425946691237,
+        "mean_order_to_delivery_minutes": 70.11223515965915,
+        "p95_order_to_delivery_minutes": 141.28289042003462,
+        "completed_orders": 36,
+        "unfinished_orders": 19,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8025,
+        "empty_travel_miles": 257.0,
+        "policy_runtime_ms": 4.314627,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 2,
+      "policy": "optimal_matching",
+      "input_sha256": "9f135630d492343c69cd321e8749668d60dea99a0bf915a64456c9e3b9ed49fc",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 48.11862347254746,
+        "p95_order_to_pickup_minutes": 100.75675248169978,
+        "mean_order_to_delivery_minutes": 71.77551660909684,
+        "p95_order_to_delivery_minutes": 144.28289042003462,
+        "completed_orders": 36,
+        "unfinished_orders": 19,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 4,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8008333333333333,
+        "empty_travel_miles": 266.0,
+        "policy_runtime_ms": 4.456496,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 3,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "1373414e0c4ca72c71185ef85c7efac274033748baee5669feef652f14364ae8",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 50.01482215597903,
+        "p95_order_to_pickup_minutes": 90.10343860335843,
+        "mean_order_to_delivery_minutes": 77.58279378084956,
+        "p95_order_to_delivery_minutes": 138.0881968693119,
+        "completed_orders": 34,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 7,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8295833333333333,
+        "empty_travel_miles": 254.0,
+        "policy_runtime_ms": 4.238209,
+        "policy_calls": 32
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 3,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "1373414e0c4ca72c71185ef85c7efac274033748baee5669feef652f14364ae8",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 49.098155489312376,
+        "p95_order_to_pickup_minutes": 90.10343860335843,
+        "mean_order_to_delivery_minutes": 77.02397025143779,
+        "p95_order_to_delivery_minutes": 119.47587253528332,
+        "completed_orders": 34,
+        "unfinished_orders": 11,
+        "unfinished_by_status": {
+          "pending": 8,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8291666666666667,
+        "empty_travel_miles": 241.0,
+        "policy_runtime_ms": 4.02504,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 3,
+      "policy": "optimal_matching",
+      "input_sha256": "1373414e0c4ca72c71185ef85c7efac274033748baee5669feef652f14364ae8",
+      "generated_orders": 45,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 47.6771740722894,
+        "p95_order_to_pickup_minutes": 97.26359975906314,
+        "mean_order_to_delivery_minutes": 72.87050883877492,
+        "p95_order_to_delivery_minutes": 119.15692395247697,
+        "completed_orders": 33,
+        "unfinished_orders": 12,
+        "unfinished_by_status": {
+          "pending": 7,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8304166666666667,
+        "empty_travel_miles": 235.0,
+        "policy_runtime_ms": 4.237083,
+        "policy_calls": 34
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 4,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "2d897cd4b26bb9a5624e94d6c6a6251fe171b06a3515c5be52e928212b06d24a",
+      "generated_orders": 66,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 121.33633326909472,
+        "p95_order_to_pickup_minutes": 205.59625452759028,
+        "mean_order_to_delivery_minutes": 145.5611308178041,
+        "p95_order_to_delivery_minutes": 235.24950109552339,
+        "completed_orders": 39,
+        "unfinished_orders": 27,
+        "unfinished_by_status": {
+          "pending": 23,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9525,
+        "empty_travel_miles": 301.0,
+        "policy_runtime_ms": 4.326579,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 4,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "2d897cd4b26bb9a5624e94d6c6a6251fe171b06a3515c5be52e928212b06d24a",
+      "generated_orders": 66,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 118.88540025830548,
+        "p95_order_to_pickup_minutes": 205.59625452759028,
+        "mean_order_to_delivery_minutes": 144.12926816768083,
+        "p95_order_to_delivery_minutes": 235.24950109552339,
+        "completed_orders": 39,
+        "unfinished_orders": 27,
+        "unfinished_by_status": {
+          "pending": 23,
+          "assigned": 3,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.95125,
+        "empty_travel_miles": 316.0,
+        "policy_runtime_ms": 4.314044,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 4,
+      "policy": "optimal_matching",
+      "input_sha256": "2d897cd4b26bb9a5624e94d6c6a6251fe171b06a3515c5be52e928212b06d24a",
+      "generated_orders": 66,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 121.33633326909472,
+        "p95_order_to_pickup_minutes": 205.59625452759028,
+        "mean_order_to_delivery_minutes": 145.5611308178041,
+        "p95_order_to_delivery_minutes": 235.24950109552339,
+        "completed_orders": 39,
+        "unfinished_orders": 27,
+        "unfinished_by_status": {
+          "pending": 23,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9525,
+        "empty_travel_miles": 301.0,
+        "policy_runtime_ms": 4.491293,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 5,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "223b698dda6595f95d13ee4fa5e9a9de56bbf1243e7626adece3d5338dba8053",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 32.19491962504744,
+        "p95_order_to_pickup_minutes": 52.62149707589765,
+        "mean_order_to_delivery_minutes": 62.417261839109635,
+        "p95_order_to_delivery_minutes": 98.32714960739466,
+        "completed_orders": 35,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8745833333333334,
+        "empty_travel_miles": 241.0,
+        "policy_runtime_ms": 4.41317,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 5,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "223b698dda6595f95d13ee4fa5e9a9de56bbf1243e7626adece3d5338dba8053",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 33.668603835573755,
+        "p95_order_to_pickup_minutes": 59.99566464939164,
+        "mean_order_to_delivery_minutes": 63.30297612482391,
+        "p95_order_to_delivery_minutes": 102.60146258420838,
+        "completed_orders": 35,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 2,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8775,
+        "empty_travel_miles": 249.0,
+        "policy_runtime_ms": 4.443583,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 5,
+      "policy": "optimal_matching",
+      "input_sha256": "223b698dda6595f95d13ee4fa5e9a9de56bbf1243e7626adece3d5338dba8053",
+      "generated_orders": 42,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 32.19491962504744,
+        "p95_order_to_pickup_minutes": 52.62149707589765,
+        "mean_order_to_delivery_minutes": 62.417261839109635,
+        "p95_order_to_delivery_minutes": 98.32714960739466,
+        "completed_orders": 35,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.8745833333333334,
+        "empty_travel_miles": 241.0,
+        "policy_runtime_ms": 4.409708,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 6,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "6f14fde2ae2c8e67e50f1b623f34d4013db0b20e2ad7c4efc5c6e3310d19d099",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 86.5269670866494,
+        "p95_order_to_pickup_minutes": 135.10017728430316,
+        "mean_order_to_delivery_minutes": 114.8712089568389,
+        "p95_order_to_delivery_minutes": 181.6573789312419,
+        "completed_orders": 35,
+        "unfinished_orders": 20,
+        "unfinished_by_status": {
+          "pending": 15,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8941666666666667,
+        "empty_travel_miles": 274.0,
+        "policy_runtime_ms": 3.734171,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 6,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "6f14fde2ae2c8e67e50f1b623f34d4013db0b20e2ad7c4efc5c6e3310d19d099",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 86.5269670866494,
+        "p95_order_to_pickup_minutes": 135.10017728430316,
+        "mean_order_to_delivery_minutes": 114.8712089568389,
+        "p95_order_to_delivery_minutes": 181.6573789312419,
+        "completed_orders": 35,
+        "unfinished_orders": 20,
+        "unfinished_by_status": {
+          "pending": 15,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8941666666666667,
+        "empty_travel_miles": 274.0,
+        "policy_runtime_ms": 3.637627,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 6,
+      "policy": "optimal_matching",
+      "input_sha256": "6f14fde2ae2c8e67e50f1b623f34d4013db0b20e2ad7c4efc5c6e3310d19d099",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 86.5269670866494,
+        "p95_order_to_pickup_minutes": 135.10017728430316,
+        "mean_order_to_delivery_minutes": 114.8712089568389,
+        "p95_order_to_delivery_minutes": 181.6573789312419,
+        "completed_orders": 35,
+        "unfinished_orders": 20,
+        "unfinished_by_status": {
+          "pending": 15,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8941666666666667,
+        "empty_travel_miles": 274.0,
+        "policy_runtime_ms": 3.736212,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 7,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "81c0ac3410a63c8332ab40ebf1823da77e406e4307cd1834e1fed6139623cfc4",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 65.46349270775409,
+        "p95_order_to_pickup_minutes": 127.0926015559877,
+        "mean_order_to_delivery_minutes": 91.90702296435734,
+        "p95_order_to_delivery_minutes": 140.13569797414823,
+        "completed_orders": 38,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9608333333333333,
+        "empty_travel_miles": 294.0,
+        "policy_runtime_ms": 4.61604,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 7,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "81c0ac3410a63c8332ab40ebf1823da77e406e4307cd1834e1fed6139623cfc4",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 65.05424701527772,
+        "p95_order_to_pickup_minutes": 127.0926015559877,
+        "mean_order_to_delivery_minutes": 92.34830632609987,
+        "p95_order_to_delivery_minutes": 151.03852074634784,
+        "completed_orders": 37,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 13,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.95875,
+        "empty_travel_miles": 290.0,
+        "policy_runtime_ms": 4.475667,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 7,
+      "policy": "optimal_matching",
+      "input_sha256": "81c0ac3410a63c8332ab40ebf1823da77e406e4307cd1834e1fed6139623cfc4",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 57.63041270372038,
+        "p95_order_to_pickup_minutes": 102.85367205290777,
+        "mean_order_to_delivery_minutes": 85.72454440252768,
+        "p95_order_to_delivery_minutes": 133.88708801746128,
+        "completed_orders": 40,
+        "unfinished_orders": 14,
+        "unfinished_by_status": {
+          "pending": 9,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9583333333333334,
+        "empty_travel_miles": 292.0,
+        "policy_runtime_ms": 4.735542,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 8,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "122a69c3fe840489ab7c4d74e31279a348dc388c3f0d3b44d0316a0eee195fd7",
+      "generated_orders": 75,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 94.03423280255019,
+        "p95_order_to_pickup_minutes": 199.28793039057456,
+        "mean_order_to_delivery_minutes": 110.61334055733911,
+        "p95_order_to_delivery_minutes": 204.02738254005428,
+        "completed_orders": 39,
+        "unfinished_orders": 36,
+        "unfinished_by_status": {
+          "pending": 31,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.9629166666666666,
+        "empty_travel_miles": 296.0,
+        "policy_runtime_ms": 4.866038,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 8,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "122a69c3fe840489ab7c4d74e31279a348dc388c3f0d3b44d0316a0eee195fd7",
+      "generated_orders": 75,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 87.75746277711974,
+        "p95_order_to_pickup_minutes": 178.20538986056914,
+        "mean_order_to_delivery_minutes": 113.23698040956442,
+        "p95_order_to_delivery_minutes": 204.07141937709267,
+        "completed_orders": 40,
+        "unfinished_orders": 35,
+        "unfinished_by_status": {
+          "pending": 31,
+          "assigned": 3,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.9608333333333333,
+        "empty_travel_miles": 297.0,
+        "policy_runtime_ms": 4.693125,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 8,
+      "policy": "optimal_matching",
+      "input_sha256": "122a69c3fe840489ab7c4d74e31279a348dc388c3f0d3b44d0316a0eee195fd7",
+      "generated_orders": 75,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 87.75746277711974,
+        "p95_order_to_pickup_minutes": 178.20538986056914,
+        "mean_order_to_delivery_minutes": 113.23698040956442,
+        "p95_order_to_delivery_minutes": 204.07141937709267,
+        "completed_orders": 40,
+        "unfinished_orders": 35,
+        "unfinished_by_status": {
+          "pending": 31,
+          "assigned": 3,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.9608333333333333,
+        "empty_travel_miles": 297.0,
+        "policy_runtime_ms": 4.759371,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 9,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "eda85207af575c70074327f10e26c6a0ac89507013968f2f7dde8a50fbe90909",
+      "generated_orders": 50,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 89.02546988738318,
+        "p95_order_to_pickup_minutes": 159.85330443825723,
+        "mean_order_to_delivery_minutes": 111.72165329660344,
+        "p95_order_to_delivery_minutes": 191.5673390915361,
+        "completed_orders": 34,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8758333333333334,
+        "empty_travel_miles": 271.0,
+        "policy_runtime_ms": 3.723711,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 9,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "eda85207af575c70074327f10e26c6a0ac89507013968f2f7dde8a50fbe90909",
+      "generated_orders": 50,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 89.02546988738318,
+        "p95_order_to_pickup_minutes": 159.85330443825723,
+        "mean_order_to_delivery_minutes": 111.72165329660344,
+        "p95_order_to_delivery_minutes": 191.5673390915361,
+        "completed_orders": 34,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.8758333333333334,
+        "empty_travel_miles": 271.0,
+        "policy_runtime_ms": 3.769756,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 9,
+      "policy": "optimal_matching",
+      "input_sha256": "eda85207af575c70074327f10e26c6a0ac89507013968f2f7dde8a50fbe90909",
+      "generated_orders": 50,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 86.5323664621307,
+        "p95_order_to_pickup_minutes": 148.85330443825723,
+        "mean_order_to_delivery_minutes": 110.6040062377799,
+        "p95_order_to_delivery_minutes": 191.5673390915361,
+        "completed_orders": 34,
+        "unfinished_orders": 16,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.875,
+        "empty_travel_miles": 273.0,
+        "policy_runtime_ms": 7.673166,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 10,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "e3210b1e6c1e892dab474ee0ac28ba4cecc10a85d8d66268ebf6053341a98696",
+      "generated_orders": 40,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 43.90130775382245,
+        "p95_order_to_pickup_minutes": 87.4118956271513,
+        "mean_order_to_delivery_minutes": 71.92471433714421,
+        "p95_order_to_delivery_minutes": 124.92546845794146,
+        "completed_orders": 37,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8716666666666667,
+        "empty_travel_miles": 248.0,
+        "policy_runtime_ms": 4.070581,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 10,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "e3210b1e6c1e892dab474ee0ac28ba4cecc10a85d8d66268ebf6053341a98696",
+      "generated_orders": 40,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 43.90130775382245,
+        "p95_order_to_pickup_minutes": 87.4118956271513,
+        "mean_order_to_delivery_minutes": 71.92471433714421,
+        "p95_order_to_delivery_minutes": 124.92546845794146,
+        "completed_orders": 37,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8716666666666667,
+        "empty_travel_miles": 248.0,
+        "policy_runtime_ms": 4.032877,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 10,
+      "policy": "optimal_matching",
+      "input_sha256": "e3210b1e6c1e892dab474ee0ac28ba4cecc10a85d8d66268ebf6053341a98696",
+      "generated_orders": 40,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 43.90130775382245,
+        "p95_order_to_pickup_minutes": 87.4118956271513,
+        "mean_order_to_delivery_minutes": 71.92471433714421,
+        "p95_order_to_delivery_minutes": 124.92546845794146,
+        "completed_orders": 37,
+        "unfinished_orders": 3,
+        "unfinished_by_status": {
+          "pending": 0,
+          "assigned": 1,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.8716666666666667,
+        "empty_travel_miles": 248.0,
+        "policy_runtime_ms": 4.084253,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 11,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "dc81386765f59018a3c0fe73dc86552bf8fc25a9adcf6706da74f7ea5a4f258b",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 91.30788669331108,
+        "p95_order_to_pickup_minutes": 184.636821704638,
+        "mean_order_to_delivery_minutes": 114.34099038411942,
+        "p95_order_to_delivery_minutes": 205.47767929367643,
+        "completed_orders": 36,
+        "unfinished_orders": 19,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9116666666666666,
+        "empty_travel_miles": 299.0,
+        "policy_runtime_ms": 4.334459,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 11,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "dc81386765f59018a3c0fe73dc86552bf8fc25a9adcf6706da74f7ea5a4f258b",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 96.42262264395369,
+        "p95_order_to_pickup_minutes": 185.62654531267572,
+        "mean_order_to_delivery_minutes": 118.25144899974828,
+        "p95_order_to_delivery_minutes": 211.7974952048471,
+        "completed_orders": 38,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 0,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9120833333333334,
+        "empty_travel_miles": 266.0,
+        "policy_runtime_ms": 4.290296,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 11,
+      "policy": "optimal_matching",
+      "input_sha256": "dc81386765f59018a3c0fe73dc86552bf8fc25a9adcf6706da74f7ea5a4f258b",
+      "generated_orders": 55,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 96.42262264395369,
+        "p95_order_to_pickup_minutes": 185.62654531267572,
+        "mean_order_to_delivery_minutes": 118.25144899974828,
+        "p95_order_to_delivery_minutes": 211.7974952048471,
+        "completed_orders": 38,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 0,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9120833333333334,
+        "empty_travel_miles": 266.0,
+        "policy_runtime_ms": 4.191375,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 12,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "47531bf7079196d57b1fae87b2c160472886b3690e2b4c7a0aa1451e425159ed",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 62.58858187886159,
+        "p95_order_to_pickup_minutes": 112.56586046369625,
+        "mean_order_to_delivery_minutes": 88.99498385983377,
+        "p95_order_to_delivery_minutes": 148.93305610635124,
+        "completed_orders": 39,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 12,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.92875,
+        "empty_travel_miles": 289.0,
+        "policy_runtime_ms": 4.610087,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 12,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "47531bf7079196d57b1fae87b2c160472886b3690e2b4c7a0aa1451e425159ed",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 62.58858187886159,
+        "p95_order_to_pickup_minutes": 112.56586046369625,
+        "mean_order_to_delivery_minutes": 88.99498385983377,
+        "p95_order_to_delivery_minutes": 148.93305610635124,
+        "completed_orders": 39,
+        "unfinished_orders": 17,
+        "unfinished_by_status": {
+          "pending": 12,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.92875,
+        "empty_travel_miles": 289.0,
+        "policy_runtime_ms": 4.810588,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 12,
+      "policy": "optimal_matching",
+      "input_sha256": "47531bf7079196d57b1fae87b2c160472886b3690e2b4c7a0aa1451e425159ed",
+      "generated_orders": 56,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 60.16363068463246,
+        "p95_order_to_pickup_minutes": 102.87645261147327,
+        "mean_order_to_delivery_minutes": 87.08737278795151,
+        "p95_order_to_delivery_minutes": 131.18327433476023,
+        "completed_orders": 41,
+        "unfinished_orders": 15,
+        "unfinished_by_status": {
+          "pending": 11,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9279166666666666,
+        "empty_travel_miles": 271.0,
+        "policy_runtime_ms": 4.606415,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 13,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "bc4926c51f501709cbf1113478ac2c97d9c37e197dc8056226a39925be5cf4ea",
+      "generated_orders": 68,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 83.89618414973103,
+        "p95_order_to_pickup_minutes": 146.61568026832924,
+        "mean_order_to_delivery_minutes": 103.6155705430582,
+        "p95_order_to_delivery_minutes": 177.8923393583625,
+        "completed_orders": 41,
+        "unfinished_orders": 27,
+        "unfinished_by_status": {
+          "pending": 23,
+          "assigned": 1,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.88625,
+        "empty_travel_miles": 284.0,
+        "policy_runtime_ms": 4.697542,
+        "policy_calls": 35
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 13,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "bc4926c51f501709cbf1113478ac2c97d9c37e197dc8056226a39925be5cf4ea",
+      "generated_orders": 68,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 78.76707608291211,
+        "p95_order_to_pickup_minutes": 138.8923393583625,
+        "mean_order_to_delivery_minutes": 101.44163869518557,
+        "p95_order_to_delivery_minutes": 155.1027474733056,
+        "completed_orders": 44,
+        "unfinished_orders": 24,
+        "unfinished_by_status": {
+          "pending": 20,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.88125,
+        "empty_travel_miles": 259.0,
+        "policy_runtime_ms": 4.907662,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 13,
+      "policy": "optimal_matching",
+      "input_sha256": "bc4926c51f501709cbf1113478ac2c97d9c37e197dc8056226a39925be5cf4ea",
+      "generated_orders": 68,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 78.76707608291211,
+        "p95_order_to_pickup_minutes": 138.8923393583625,
+        "mean_order_to_delivery_minutes": 101.44163869518557,
+        "p95_order_to_delivery_minutes": 155.1027474733056,
+        "completed_orders": 44,
+        "unfinished_orders": 24,
+        "unfinished_by_status": {
+          "pending": 20,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.88125,
+        "empty_travel_miles": 259.0,
+        "policy_runtime_ms": 4.873416,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 14,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "222be1aecbb68dd42d3216a9e02c881a8d43b2a0ed7af9d1fe70faacc2a4b042",
+      "generated_orders": 49,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 42.64745468902618,
+        "p95_order_to_pickup_minutes": 114.50730903704101,
+        "mean_order_to_delivery_minutes": 71.9474546890262,
+        "p95_order_to_delivery_minutes": 138.507309037041,
+        "completed_orders": 40,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 5,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.8879166666666667,
+        "empty_travel_miles": 255.0,
+        "policy_runtime_ms": 3.885295,
+        "policy_calls": 42
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 14,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "222be1aecbb68dd42d3216a9e02c881a8d43b2a0ed7af9d1fe70faacc2a4b042",
+      "generated_orders": 49,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 42.64745468902618,
+        "p95_order_to_pickup_minutes": 114.50730903704101,
+        "mean_order_to_delivery_minutes": 71.9474546890262,
+        "p95_order_to_delivery_minutes": 138.507309037041,
+        "completed_orders": 40,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 5,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.8879166666666667,
+        "empty_travel_miles": 255.0,
+        "policy_runtime_ms": 3.769293,
+        "policy_calls": 42
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 14,
+      "policy": "optimal_matching",
+      "input_sha256": "222be1aecbb68dd42d3216a9e02c881a8d43b2a0ed7af9d1fe70faacc2a4b042",
+      "generated_orders": 49,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 42.64745468902618,
+        "p95_order_to_pickup_minutes": 114.50730903704101,
+        "mean_order_to_delivery_minutes": 71.9474546890262,
+        "p95_order_to_delivery_minutes": 138.507309037041,
+        "completed_orders": 40,
+        "unfinished_orders": 9,
+        "unfinished_by_status": {
+          "pending": 4,
+          "assigned": 5,
+          "picked_up": 0
+        },
+        "driver_utilization": 0.8879166666666667,
+        "empty_travel_miles": 255.0,
+        "policy_runtime_ms": 3.770412,
+        "policy_calls": 42
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 15,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "91ee5c6dd3ad2f49bf098b1ee9502fdd70e84008ea0b03a8437b4f2ce3087d52",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 88.771860294668,
+        "p95_order_to_pickup_minutes": 162.50495165123425,
+        "mean_order_to_delivery_minutes": 113.98153465884191,
+        "p95_order_to_delivery_minutes": 203.25639250688496,
+        "completed_orders": 36,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.92375,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.006834,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 15,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "91ee5c6dd3ad2f49bf098b1ee9502fdd70e84008ea0b03a8437b4f2ce3087d52",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 88.771860294668,
+        "p95_order_to_pickup_minutes": 162.50495165123425,
+        "mean_order_to_delivery_minutes": 113.98153465884191,
+        "p95_order_to_delivery_minutes": 203.25639250688496,
+        "completed_orders": 36,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.92375,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 3.936376,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 15,
+      "policy": "optimal_matching",
+      "input_sha256": "91ee5c6dd3ad2f49bf098b1ee9502fdd70e84008ea0b03a8437b4f2ce3087d52",
+      "generated_orders": 54,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 88.771860294668,
+        "p95_order_to_pickup_minutes": 162.50495165123425,
+        "mean_order_to_delivery_minutes": 113.98153465884191,
+        "p95_order_to_delivery_minutes": 203.25639250688496,
+        "completed_orders": 36,
+        "unfinished_orders": 18,
+        "unfinished_by_status": {
+          "pending": 14,
+          "assigned": 2,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.92375,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.044958,
+        "policy_calls": 38
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 16,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "de0b52edf15382a85f80b1e0f6f2a733af0cb3ef65bb607ffeaec5f6fdb27912",
+      "generated_orders": 53,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 77.34259330625102,
+        "p95_order_to_pickup_minutes": 140.2350992189394,
+        "mean_order_to_delivery_minutes": 104.24748741541255,
+        "p95_order_to_delivery_minutes": 161.26463134973693,
+        "completed_orders": 32,
+        "unfinished_orders": 21,
+        "unfinished_by_status": {
+          "pending": 16,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9241666666666667,
+        "empty_travel_miles": 297.0,
+        "policy_runtime_ms": 3.760919,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 16,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "de0b52edf15382a85f80b1e0f6f2a733af0cb3ef65bb607ffeaec5f6fdb27912",
+      "generated_orders": 53,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 77.34259330625102,
+        "p95_order_to_pickup_minutes": 140.2350992189394,
+        "mean_order_to_delivery_minutes": 104.24748741541255,
+        "p95_order_to_delivery_minutes": 161.26463134973693,
+        "completed_orders": 32,
+        "unfinished_orders": 21,
+        "unfinished_by_status": {
+          "pending": 16,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9241666666666667,
+        "empty_travel_miles": 297.0,
+        "policy_runtime_ms": 3.771873,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 16,
+      "policy": "optimal_matching",
+      "input_sha256": "de0b52edf15382a85f80b1e0f6f2a733af0cb3ef65bb607ffeaec5f6fdb27912",
+      "generated_orders": 53,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 77.34259330625102,
+        "p95_order_to_pickup_minutes": 140.2350992189394,
+        "mean_order_to_delivery_minutes": 104.24748741541255,
+        "p95_order_to_delivery_minutes": 161.26463134973693,
+        "completed_orders": 32,
+        "unfinished_orders": 21,
+        "unfinished_by_status": {
+          "pending": 16,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9241666666666667,
+        "empty_travel_miles": 297.0,
+        "policy_runtime_ms": 3.912709,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 17,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "2a674758600121ff1d09a2993dd5a55fd17d6dda867d5bc095135d6ecd9412be",
+      "generated_orders": 46,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 58.957966127832876,
+        "p95_order_to_pickup_minutes": 101.32912976650562,
+        "mean_order_to_delivery_minutes": 85.25614141914895,
+        "p95_order_to_delivery_minutes": 139.13577802933452,
+        "completed_orders": 39,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 3,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8995833333333333,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.27604,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 17,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "2a674758600121ff1d09a2993dd5a55fd17d6dda867d5bc095135d6ecd9412be",
+      "generated_orders": 46,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 58.957966127832876,
+        "p95_order_to_pickup_minutes": 101.32912976650562,
+        "mean_order_to_delivery_minutes": 85.25614141914895,
+        "p95_order_to_delivery_minutes": 139.13577802933452,
+        "completed_orders": 39,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 3,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8995833333333333,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.107374,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 17,
+      "policy": "optimal_matching",
+      "input_sha256": "2a674758600121ff1d09a2993dd5a55fd17d6dda867d5bc095135d6ecd9412be",
+      "generated_orders": 46,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 58.957966127832876,
+        "p95_order_to_pickup_minutes": 101.32912976650562,
+        "mean_order_to_delivery_minutes": 85.25614141914895,
+        "p95_order_to_delivery_minutes": 139.13577802933452,
+        "completed_orders": 39,
+        "unfinished_orders": 7,
+        "unfinished_by_status": {
+          "pending": 3,
+          "assigned": 3,
+          "picked_up": 1
+        },
+        "driver_utilization": 0.8995833333333333,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.183586,
+        "policy_calls": 39
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 18,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "cdffced5d7b96f2f8088d9cb92ccc526bf51cb6de88ddd7b9cfdfa28493c4eee",
+      "generated_orders": 63,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 73.39795463782963,
+        "p95_order_to_pickup_minutes": 120.15904603044305,
+        "mean_order_to_delivery_minutes": 99.43301405926361,
+        "p95_order_to_delivery_minutes": 149.16200581723962,
+        "completed_orders": 41,
+        "unfinished_orders": 22,
+        "unfinished_by_status": {
+          "pending": 17,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9404166666666667,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.191917,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 18,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "cdffced5d7b96f2f8088d9cb92ccc526bf51cb6de88ddd7b9cfdfa28493c4eee",
+      "generated_orders": 63,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 71.81991177717926,
+        "p95_order_to_pickup_minutes": 109.15904603044305,
+        "mean_order_to_delivery_minutes": 97.9452091812148,
+        "p95_order_to_delivery_minutes": 142.3702970328353,
+        "completed_orders": 41,
+        "unfinished_orders": 22,
+        "unfinished_by_status": {
+          "pending": 17,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.94125,
+        "empty_travel_miles": 280.0,
+        "policy_runtime_ms": 4.262331,
+        "policy_calls": 40
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 18,
+      "policy": "optimal_matching",
+      "input_sha256": "cdffced5d7b96f2f8088d9cb92ccc526bf51cb6de88ddd7b9cfdfa28493c4eee",
+      "generated_orders": 63,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 73.39795463782963,
+        "p95_order_to_pickup_minutes": 120.15904603044305,
+        "mean_order_to_delivery_minutes": 99.43301405926361,
+        "p95_order_to_delivery_minutes": 149.16200581723962,
+        "completed_orders": 41,
+        "unfinished_orders": 22,
+        "unfinished_by_status": {
+          "pending": 17,
+          "assigned": 3,
+          "picked_up": 2
+        },
+        "driver_utilization": 0.9404166666666667,
+        "empty_travel_miles": 282.0,
+        "policy_runtime_ms": 4.33625,
+        "policy_calls": 41
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 19,
+      "policy": "oldest_order_greedy",
+      "input_sha256": "f4a9435b1e02b31ebcc7ed2af3757dfe16d9938060f1b1bb100d591d1b3ba560",
+      "generated_orders": 63,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 87.17616615821255,
+        "p95_order_to_pickup_minutes": 149.11218169287577,
+        "mean_order_to_delivery_minutes": 110.41256865953201,
+        "p95_order_to_delivery_minutes": 163.05282625791514,
+        "completed_orders": 40,
+        "unfinished_orders": 23,
+        "unfinished_by_status": {
+          "pending": 18,
+          "assigned": 1,
+          "picked_up": 4
+        },
+        "driver_utilization": 0.9525,
+        "empty_travel_miles": 260.0,
+        "policy_runtime_ms": 4.251625,
+        "policy_calls": 37
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 19,
+      "policy": "cheapest_pair_greedy",
+      "input_sha256": "f4a9435b1e02b31ebcc7ed2af3757dfe16d9938060f1b1bb100d591d1b3ba560",
+      "generated_orders": 63,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 86.24434797639437,
+        "p95_order_to_pickup_minutes": 148.63957595132678,
+        "mean_order_to_delivery_minutes": 111.66086404930675,
+        "p95_order_to_delivery_minutes": 176.82092839586835,
+        "completed_orders": 41,
+        "unfinished_orders": 22,
+        "unfinished_by_status": {
+          "pending": 17,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9529166666666666,
+        "empty_travel_miles": 256.0,
+        "policy_runtime_ms": 4.239125,
+        "policy_calls": 36
+      }
+    },
+    {
+      "scenario": "high",
+      "seed": 19,
+      "policy": "optimal_matching",
+      "input_sha256": "f4a9435b1e02b31ebcc7ed2af3757dfe16d9938060f1b1bb100d591d1b3ba560",
+      "generated_orders": 63,
+      "metrics": {
+        "mean_order_to_pickup_minutes": 84.03811928531337,
+        "p95_order_to_pickup_minutes": 154.48107846214307,
+        "mean_order_to_delivery_minutes": 108.65686244064273,
+        "p95_order_to_delivery_minutes": 173.0761922835479,
+        "completed_orders": 40,
+        "unfinished_orders": 23,
+        "unfinished_by_status": {
+          "pending": 18,
+          "assigned": 2,
+          "picked_up": 3
+        },
+        "driver_utilization": 0.9541666666666667,
+        "empty_travel_miles": 267.0,
+        "policy_runtime_ms": 4.297917,
+        "policy_calls": 38
+      }
+    }
+  ],
+  "summary": {
+    "low": {
+      "oldest_order_greedy": {
+        "mean_order_to_pickup_minutes": 22.223375669345845,
+        "p95_order_to_pickup_minutes": 47.81547944883513,
+        "mean_order_to_delivery_minutes": 49.43966028268008,
+        "p95_order_to_delivery_minutes": 87.32491960144954,
+        "completed_orders": 21.6,
+        "unfinished_orders": 2.25,
+        "driver_utilization": 0.44864583333333335,
+        "empty_travel_miles": 117.9,
+        "policy_runtime_ms": 2.94430205
+      },
+      "cheapest_pair_greedy": {
+        "mean_order_to_pickup_minutes": 22.131251650864414,
+        "p95_order_to_pickup_minutes": 47.84165483356859,
+        "mean_order_to_delivery_minutes": 49.36189509437603,
+        "p95_order_to_delivery_minutes": 87.282116450358,
+        "completed_orders": 21.6,
+        "unfinished_orders": 2.25,
+        "driver_utilization": 0.4480208333333333,
+        "empty_travel_miles": 118.0,
+        "policy_runtime_ms": 3.134623
+      },
+      "optimal_matching": {
+        "mean_order_to_pickup_minutes": 22.111557487527662,
+        "p95_order_to_pickup_minutes": 47.71472806102802,
+        "mean_order_to_delivery_minutes": 49.303651508665986,
+        "p95_order_to_delivery_minutes": 87.282116450358,
+        "completed_orders": 21.55,
+        "unfinished_orders": 2.3,
+        "driver_utilization": 0.4474375,
+        "empty_travel_miles": 117.6,
+        "policy_runtime_ms": 3.00029325
+      }
+    },
+    "medium": {
+      "oldest_order_greedy": {
+        "mean_order_to_pickup_minutes": 54.36585088997927,
+        "p95_order_to_pickup_minutes": 102.02189070661187,
+        "mean_order_to_delivery_minutes": 80.23198799189184,
+        "p95_order_to_delivery_minutes": 135.59905416838177,
+        "completed_orders": 35.95,
+        "unfinished_orders": 11,
+        "driver_utilization": 0.8603541666666666,
+        "empty_travel_miles": 262.0,
+        "policy_runtime_ms": 4.38044045
+      },
+      "cheapest_pair_greedy": {
+        "mean_order_to_pickup_minutes": 53.6095090408022,
+        "p95_order_to_pickup_minutes": 101.80306026784883,
+        "mean_order_to_delivery_minutes": 79.4700949474829,
+        "p95_order_to_delivery_minutes": 133.93269935029016,
+        "completed_orders": 36.05,
+        "unfinished_orders": 10.9,
+        "driver_utilization": 0.8592083333333334,
+        "empty_travel_miles": 261.7,
+        "policy_runtime_ms": 4.15773175
+      },
+      "optimal_matching": {
+        "mean_order_to_pickup_minutes": 52.68851890465111,
+        "p95_order_to_pickup_minutes": 99.62642690742877,
+        "mean_order_to_delivery_minutes": 78.3217456905701,
+        "p95_order_to_delivery_minutes": 134.23052174742182,
+        "completed_orders": 35.9,
+        "unfinished_orders": 11.05,
+        "driver_utilization": 0.8560625,
+        "empty_travel_miles": 257.3,
+        "policy_runtime_ms": 4.24248665
+      }
+    },
+    "high": {
+      "oldest_order_greedy": {
+        "mean_order_to_pickup_minutes": 72.0095473807424,
+        "p95_order_to_pickup_minutes": 130.98345565816118,
+        "mean_order_to_delivery_minutes": 96.71107912202443,
+        "p95_order_to_delivery_minutes": 161.03875309926443,
+        "completed_orders": 37.35,
+        "unfinished_orders": 17.7,
+        "driver_utilization": 0.9047083333333333,
+        "empty_travel_miles": 279.5,
+        "policy_runtime_ms": 4.23064225
+      },
+      "cheapest_pair_greedy": {
+        "mean_order_to_pickup_minutes": 72.22216777107705,
+        "p95_order_to_pickup_minutes": 130.68105598772394,
+        "mean_order_to_delivery_minutes": 97.57082124796263,
+        "p95_order_to_delivery_minutes": 161.7376087571786,
+        "completed_orders": 37.5,
+        "unfinished_orders": 17.55,
+        "driver_utilization": 0.904125,
+        "empty_travel_miles": 276.35,
+        "policy_runtime_ms": 4.17417355
+      },
+      "optimal_matching": {
+        "mean_order_to_pickup_minutes": 71.54107556187418,
+        "p95_order_to_pickup_minutes": 129.4676385753495,
+        "mean_order_to_delivery_minutes": 96.93704203055684,
+        "p95_order_to_delivery_minutes": 159.5713131480212,
+        "completed_orders": 37.7,
+        "unfinished_orders": 17.35,
+        "driver_utilization": 0.9039583333333333,
+        "empty_travel_miles": 275.3,
+        "policy_runtime_ms": 4.4327083
+      }
+    }
+  },
+  "travel_model": "road_grid",
+  "paired_deltas": [
+    {
+      "scenario": "low",
+      "seed": 0,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 0,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 1,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 1,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 2,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 2,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 3,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 3,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 4,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 4,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 5,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 5,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 6,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 6,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 7,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 7,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -1.6000000000000014,
+      "p95_order_to_pickup_minutes": -6.135992417805305,
+      "completed_orders": 0,
+      "empty_travel_miles": -8.0
+    },
+    {
+      "scenario": "low",
+      "seed": 8,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 8,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 9,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.6363636363636473,
+      "p95_order_to_pickup_minutes": 3.8994841657232087,
+      "completed_orders": -1,
+      "empty_travel_miles": 2.0
+    },
+    {
+      "scenario": "low",
+      "seed": 9,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -0.6363636363636473,
+      "p95_order_to_pickup_minutes": 3.8994841657232087,
+      "completed_orders": -1,
+      "empty_travel_miles": 2.0
+    },
+    {
+      "scenario": "low",
+      "seed": 10,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -1.206116733264956,
+      "p95_order_to_pickup_minutes": -3.5974569669939314,
+      "completed_orders": 1,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 10,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 11,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 11,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 12,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 12,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 13,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 13,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 14,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 14,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 15,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 15,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 16,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 16,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 17,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 17,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 18,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.22148049594002828,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 18,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.22148049594002828,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 19,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "low",
+      "seed": 19,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 0,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -5.299976323116169,
+      "p95_order_to_pickup_minutes": -3.7224009239513407,
+      "completed_orders": -1,
+      "empty_travel_miles": -22.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 0,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -5.299976323116169,
+      "p95_order_to_pickup_minutes": -3.7224009239513407,
+      "completed_orders": -1,
+      "empty_travel_miles": -22.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 1,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 1,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -1.7234193285980552,
+      "p95_order_to_pickup_minutes": -4.576585944147553,
+      "completed_orders": 0,
+      "empty_travel_miles": -12.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 2,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 2,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 3,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.6992449965993544,
+      "p95_order_to_pickup_minutes": -7.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 8.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 3,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -0.6992449965993544,
+      "p95_order_to_pickup_minutes": -7.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 8.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 4,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.5500000000000114,
+      "p95_order_to_pickup_minutes": 4.623769198438168,
+      "completed_orders": 0,
+      "empty_travel_miles": 15.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 4,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 5,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 5,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 6,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 6,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 7,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -5.130642860226899,
+      "p95_order_to_pickup_minutes": 5.608150705148432,
+      "completed_orders": 2,
+      "empty_travel_miles": -12.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 7,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -4.722807638722877,
+      "p95_order_to_pickup_minutes": -0.3918492948515677,
+      "completed_orders": 1,
+      "empty_travel_miles": -13.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 8,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 1.9945368602549678,
+      "p95_order_to_pickup_minutes": 0.17491837800247367,
+      "completed_orders": 0,
+      "empty_travel_miles": -6.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 8,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": -2.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 9,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 9,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 10,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.11111111111111072,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 4.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 10,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.11111111111111072,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 4.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 11,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 11,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -0.8974358974358978,
+      "p95_order_to_pickup_minutes": -2.445938118794828,
+      "completed_orders": 0,
+      "empty_travel_miles": -8.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 12,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.25440843320272677,
+      "p95_order_to_pickup_minutes": -1.9051189698726319,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 12,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -6.7499999999999964,
+      "p95_order_to_pickup_minutes": -13.861885226158506,
+      "completed_orders": 0,
+      "empty_travel_miles": -30.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 13,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 1.0,
+      "p95_order_to_pickup_minutes": 3.778607539517907,
+      "completed_orders": -1,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 13,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 1.0,
+      "p95_order_to_pickup_minutes": 3.778607539517907,
+      "completed_orders": -1,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 14,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.19543584342333276,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 4.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 14,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -3.0466035312235533,
+      "p95_order_to_pickup_minutes": -3.2815930228054526,
+      "completed_orders": -1,
+      "empty_travel_miles": 9.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 15,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 15,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 16,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -5.121212121212132,
+      "p95_order_to_pickup_minutes": -4.0,
+      "completed_orders": 2,
+      "empty_travel_miles": 3.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 16,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.21212121212120394,
+      "p95_order_to_pickup_minutes": 3.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 2.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 17,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -1.1999999999999957,
+      "p95_order_to_pickup_minutes": -4.6701168256297905,
+      "completed_orders": 1,
+      "empty_travel_miles": -6.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 17,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -1.1999999999999957,
+      "p95_order_to_pickup_minutes": -4.6701168256297905,
+      "completed_orders": 1,
+      "empty_travel_miles": -6.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 18,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.17243606397349964,
+      "p95_order_to_pickup_minutes": 2.735582123086104,
+      "completed_orders": -1,
+      "empty_travel_miles": 6.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 18,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -1.3126511203607336,
+      "p95_order_to_pickup_minutes": -0.11074024797001414,
+      "completed_orders": 0,
+      "empty_travel_miles": -6.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 19,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "medium",
+      "seed": 19,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -9.21773319373888,
+      "p95_order_to_pickup_minutes": -14.62677391887101,
+      "completed_orders": 0,
+      "empty_travel_miles": -18.0
+    },
+    {
+      "scenario": "high",
+      "seed": 0,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 15.990718491637644,
+      "p95_order_to_pickup_minutes": 26.77900200577386,
+      "completed_orders": -3,
+      "empty_travel_miles": -4.0
+    },
+    {
+      "scenario": "high",
+      "seed": 0,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 15.990718491637644,
+      "p95_order_to_pickup_minutes": 26.77900200577386,
+      "completed_orders": -3,
+      "empty_travel_miles": -4.0
+    },
+    {
+      "scenario": "high",
+      "seed": 1,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.6341463414634205,
+      "p95_order_to_pickup_minutes": -0.9123994145292045,
+      "completed_orders": 0,
+      "empty_travel_miles": -2.0
+    },
+    {
+      "scenario": "high",
+      "seed": 1,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -1.435869491923384,
+      "p95_order_to_pickup_minutes": -0.9123994145292045,
+      "completed_orders": 1,
+      "empty_travel_miles": -2.0
+    },
+    {
+      "scenario": "high",
+      "seed": 2,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 2,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.5936863446322391,
+      "p95_order_to_pickup_minutes": 4.032493014787406,
+      "completed_orders": 0,
+      "empty_travel_miles": 9.0
+    },
+    {
+      "scenario": "high",
+      "seed": 3,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.9166666666666572,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": -13.0
+    },
+    {
+      "scenario": "high",
+      "seed": 3,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -2.3376480836896363,
+      "p95_order_to_pickup_minutes": 7.160161155704714,
+      "completed_orders": -1,
+      "empty_travel_miles": -19.0
+    },
+    {
+      "scenario": "high",
+      "seed": 4,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -2.4509330107892424,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 15.0
+    },
+    {
+      "scenario": "high",
+      "seed": 4,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 5,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 1.473684210526315,
+      "p95_order_to_pickup_minutes": 7.374167573493992,
+      "completed_orders": 0,
+      "empty_travel_miles": 8.0
+    },
+    {
+      "scenario": "high",
+      "seed": 5,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 6,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 6,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 7,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.409245692476361,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": -1,
+      "empty_travel_miles": -4.0
+    },
+    {
+      "scenario": "high",
+      "seed": 7,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -7.833080004033704,
+      "p95_order_to_pickup_minutes": -24.23892950307993,
+      "completed_orders": 2,
+      "empty_travel_miles": -2.0
+    },
+    {
+      "scenario": "high",
+      "seed": 8,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -6.2767700254304515,
+      "p95_order_to_pickup_minutes": -21.082540530005417,
+      "completed_orders": 1,
+      "empty_travel_miles": 1.0
+    },
+    {
+      "scenario": "high",
+      "seed": 8,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -6.2767700254304515,
+      "p95_order_to_pickup_minutes": -21.082540530005417,
+      "completed_orders": 1,
+      "empty_travel_miles": 1.0
+    },
+    {
+      "scenario": "high",
+      "seed": 9,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 9,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -2.4931034252524853,
+      "p95_order_to_pickup_minutes": -11.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 2.0
+    },
+    {
+      "scenario": "high",
+      "seed": 10,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 10,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 11,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 5.114735950642611,
+      "p95_order_to_pickup_minutes": 0.989723608037707,
+      "completed_orders": 2,
+      "empty_travel_miles": -33.0
+    },
+    {
+      "scenario": "high",
+      "seed": 11,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 5.114735950642611,
+      "p95_order_to_pickup_minutes": 0.989723608037707,
+      "completed_orders": 2,
+      "empty_travel_miles": -33.0
+    },
+    {
+      "scenario": "high",
+      "seed": 12,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 12,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -2.4249511942291306,
+      "p95_order_to_pickup_minutes": -9.689407852222985,
+      "completed_orders": 2,
+      "empty_travel_miles": -18.0
+    },
+    {
+      "scenario": "high",
+      "seed": 13,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -5.129108066818915,
+      "p95_order_to_pickup_minutes": -7.723340909966737,
+      "completed_orders": 3,
+      "empty_travel_miles": -25.0
+    },
+    {
+      "scenario": "high",
+      "seed": 13,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -5.129108066818915,
+      "p95_order_to_pickup_minutes": -7.723340909966737,
+      "completed_orders": 3,
+      "empty_travel_miles": -25.0
+    },
+    {
+      "scenario": "high",
+      "seed": 14,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 14,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 15,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 15,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 16,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 16,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 17,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 17,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 18,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -1.5780428606503705,
+      "p95_order_to_pickup_minutes": -11.0,
+      "completed_orders": 0,
+      "empty_travel_miles": -2.0
+    },
+    {
+      "scenario": "high",
+      "seed": 18,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": 0.0,
+      "p95_order_to_pickup_minutes": 0.0,
+      "completed_orders": 0,
+      "empty_travel_miles": 0.0
+    },
+    {
+      "scenario": "high",
+      "seed": 19,
+      "policy": "cheapest_pair_greedy",
+      "mean_order_to_pickup_minutes": -0.931818181818187,
+      "p95_order_to_pickup_minutes": -0.47260574154898904,
+      "completed_orders": 1,
+      "empty_travel_miles": -4.0
+    },
+    {
+      "scenario": "high",
+      "seed": 19,
+      "policy": "optimal_matching",
+      "mean_order_to_pickup_minutes": -3.1380468728991815,
+      "p95_order_to_pickup_minutes": 5.368896769267309,
+      "completed_orders": 0,
+      "empty_travel_miles": 7.0
+    }
+  ]
+}

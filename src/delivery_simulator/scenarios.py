@@ -9,6 +9,7 @@ from .models import Driver, Order, Position
 
 
 DEMAND_RATES_PER_HOUR = {"low": 10.0, "medium": 20.0, "high": 40.0}
+LIVE_DEMAND_RATES_PER_HOUR = {"low": 3.0, "medium": 6.0, "high": 7.0}
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: food-delivery-simulator-api
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn delivery_simulator.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
